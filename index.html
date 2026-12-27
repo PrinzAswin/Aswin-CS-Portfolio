@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <script>
-  /* Theme: saved choice wins, otherwise follow the system. Runs before paint. */
+  /* Theme: light by default; a saved toggle choice wins. Runs before paint. */
   (function(){
     var saved = null;
     try{ saved = localStorage.getItem("aswin-theme"); }catch(e){}
-    var theme = (saved === "dark" || saved === "light") ? saved
-      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var theme = (saved === "dark" || saved === "light") ? saved : "light";
     document.documentElement.setAttribute("data-theme", theme);
   })();
 </script>
