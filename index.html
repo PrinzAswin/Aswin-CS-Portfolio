@@ -684,9 +684,79 @@
   html:not([data-theme="dark"]) .navlinks a::after{background:#fff;box-shadow:none}
   html[data-theme="dark"] .navlinks a::after{background:#000;box-shadow:none}
 
+  /* ============ UNDERWRITING IN DETAIL (first work area) ============ */
+  .uw-panel{max-width:1500px;margin:clamp(38px,5vw,64px) auto 0;background:var(--card);
+    border:1px solid var(--line);border-radius:28px;
+    padding:clamp(28px,4.5vw,56px);
+    display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);
+    gap:clamp(34px,5.5vw,88px);transition:background .55s ease,border-color .35s}
+  .uw-panel:hover{border-color:var(--blue)}
+  .uw-intro .cap{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .uw-intro h3{font-size:clamp(2rem,4.2vw,3.4rem);font-weight:500;letter-spacing:-.03em;line-height:1.12}
+  .uw-intro h3 em{font-style:normal;color:var(--blue)}
+  .uw-intro>p{margin-top:20px;color:var(--soft);line-height:1.65;max-width:38ch}
+  .uw-limit{margin-top:clamp(28px,3.5vw,42px);border-top:1px solid var(--line);padding-top:24px}
+  .uw-limit b{display:block;font-size:clamp(2.6rem,5.4vw,4.4rem);font-weight:600;letter-spacing:-.035em;line-height:1}
+  .uw-limit b em{font-style:normal;color:var(--blue)}
+  .uw-limit span{display:block;margin-top:10px;color:var(--muted);line-height:1.55;max-width:34ch}
+  .uw-steps{position:relative;list-style:none;align-self:center}
+  .uw-steps::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:var(--line)}
+  .uw-steps::after{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:var(--blue);
+    transform:scaleY(0);transform-origin:top;transition:transform 1s var(--ease)}
+  .uw-panel.in .uw-steps::after{transform:scaleY(var(--fill,.16))}
+  .uw-step{position:relative;padding:0 0 clamp(14px,2vw,20px) 52px}
+  .uw-step:last-child{padding-bottom:2px}
+  .uw-step-head{width:100%;display:flex;align-items:center;gap:16px;text-align:left;
+    padding:10px 4px 10px 0;min-height:52px;border-radius:12px}
+  .uw-step-head .titles{flex:1;min-width:0}
+  .uw-step-head .chev{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--chip);
+    display:grid;place-items:center;font-size:1.15rem;line-height:1;color:var(--muted);
+    transition:transform .5s var(--ease),background .35s,color .35s,border-color .35s}
+  .uw-step-head:hover .chev,.uw-step.open .chev{background:var(--blue);border-color:var(--blue);color:#fff}
+  .uw-step.open .chev{transform:rotate(45deg)}
+  .uw-step-body{display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .65s var(--ease),opacity .5s ease}
+  .uw-step-body>div{overflow:hidden;min-height:0}
+  .uw-step.open .uw-step-body{grid-template-rows:1fr;opacity:1}
+  .uw-step-body p{padding-top:4px}
+  .uw-hint{margin-top:18px;color:var(--muted);font-size:.92rem}
+  .uw-step .dot{position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;z-index:1;
+    background:var(--card);border:2px solid var(--chip);display:grid;place-items:center;
+    transition:border-color .4s,background .4s,transform .5s var(--ease)}
+  .uw-step .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--chip);
+    transform:scale(.4);transition:transform .5s var(--ease),background .4s}
+  .uw-step.in .dot{border-color:var(--blue)}
+  .uw-step.in .dot::after{background:var(--blue);transform:scale(1)}
+  .uw-step:hover .dot{transform:scale(1.18)}
+  .uw-step .no{font-size:.82rem;font-weight:600;letter-spacing:.12em;color:var(--blue)}
+  .uw-step h4{font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:600;letter-spacing:-.02em;margin-top:3px;
+    transition:transform .45s var(--ease),color .35s}
+  .uw-step:hover h4{transform:translateX(8px)}
+  .uw-step.open h4{color:var(--blue)}
+  .uw-step.open .dot{border-color:var(--blue);background:var(--blue);transform:scale(1.15)}
+  .uw-step.open .dot::after{background:#fff;transform:scale(1)}
+  .uw-step p{color:var(--soft);line-height:1.65;max-width:58ch}
+  .uw-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .uw-tags span{border:1px solid var(--chip);border-radius:999px;padding:8px 16px;font-size:.9rem;font-weight:500;
+    transition:background .3s,color .3s,border-color .3s,transform .35s var(--ease)}
+  .uw-tags span:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-3px)}
+  @media (max-width:1024px){
+    .uw-panel{grid-template-columns:1fr}
+    .uw-intro>p,.uw-limit span{max-width:52ch}
+  }
+  @media (max-width:640px){
+    .uw-step{padding-left:44px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .uw-steps::after{transform:scaleY(1);transition:none}
+    .uw-step .dot::after{transform:scale(1)}
+  }
+
   @media print{
     #preloader,#burger,#sidenav,#preview,#viewcircle,.marquee,#progress,.theme-toggle,.skill-ticker{display:none!important}
     .reveal,.skill-chips span{opacity:1!important;transform:none!important}
+    .uw-step-body{grid-template-rows:1fr!important;opacity:1!important}
+    .uw-step-head .chev,.uw-hint{display:none!important}
     .hero{min-height:auto}.portrait{position:static;transform:none;height:420px;margin:0 auto}
     /* print only the suit matching the current theme */
     html[data-theme="dark"] .portrait-light{display:none}
@@ -820,7 +890,7 @@
           <path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>
         </svg>
         <h3>Credit Underwriting</h3>
-        <p>Assessing credit-card and retail loan applications end to end — borrower profile, repayment capacity and risk, judged on evidence.</p>
+        <p>Assessing credit-card and retail loan applications end to end — borrower profile, bureau history, verified income, existing obligations and FOIR, judged on evidence against credit policy. Limits sized to what the applicant can truly sustain, with approvals of up to ₹50 lakh at the maximum.</p>
       </article>
       <article class="offer reveal">
         <p class="num">02</p>
@@ -838,6 +908,66 @@
         <h3>Data &amp; MIS Reporting</h3>
         <p>MIS and TAT reporting with Advanced Excel, Pivot Tables, Power Query and VBA — plus SQL, Tableau and Power BI for clear credit insight.</p>
       </article>
+    </div>
+
+    <!-- First work area, in detail: how a credit-card file is underwritten -->
+    <div class="uw-panel reveal" id="uwPanel">
+      <div class="uw-intro">
+        <p class="cap">Credit underwriting, in detail</p>
+        <h3>How I underwrite<br>a <em>credit card</em></h3>
+        <p>Every application is read as a whole — who the applicant is, where they work, what they truly earn, what they already owe, and how they have handled credit before — before any limit is set.</p>
+        <div class="uw-limit">
+          <b>₹50 <em>lakh</em></b>
+          <span>Maximum limit I have approved — always sized to verified income and real repayment capacity, not the amount requested.</span>
+        </div>
+        <p class="uw-hint">Tap or hover each step to walk through the decision ↓</p>
+      </div>
+      <ol class="uw-steps" id="uwSteps">
+        <li class="uw-step reveal open" style="--d:0ms">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="true" aria-controls="uwBody1">
+            <span class="titles"><span class="no">STEP 01</span><h4>Bureau check</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="uwBody1"><div>
+            <p>The bureau record shows how the applicant has handled credit so far — repayment history and past conduct, existing credit exposure, how much of their available credit they are using, and recent enquiries. I read these together as one picture of credit behaviour, never by a single number alone.</p>
+            <div class="uw-tags"><span>Repayment history</span><span>Existing exposure</span><span>Credit utilisation</span><span>Recent enquiries</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step reveal" style="--d:120ms">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="uwBody2">
+            <span class="titles"><span class="no">STEP 02</span><h4>Employment &amp; income verified</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="uwBody2"><div>
+            <p>Where the applicant works and what they truly earn is verified from evidence, then worked into GMI/NMI. Bank statements are read alongside to confirm salary credits and spot inconsistencies before the income is trusted for a decision.</p>
+            <div class="uw-tags"><span>Employment verification</span><span>Income evidence</span><span>GMI / NMI</span><span>Bank-statement analysis</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step reveal" style="--d:240ms">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="uwBody3">
+            <span class="titles"><span class="no">STEP 03</span><h4>Obligations &amp; repayment capacity</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="uwBody3"><div>
+            <p>Existing liabilities are set against the verified income and FOIR is assessed, so total obligations stay within what the applicant can comfortably carry month after month — repayment behaviour on current commitments included.</p>
+            <div class="uw-tags"><span>Existing liabilities</span><span>FOIR assessment</span><span>Repayment capacity</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step reveal" style="--d:360ms">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="uwBody4">
+            <span class="titles"><span class="no">STEP 04</span><h4>Policy decision &amp; limit sizing</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="uwBody4"><div>
+            <p>The file is decided against credit policy, and the limit is sized to what the applicant can truly sustain. Across my underwriting work — from retail auto finance to credit cards — I have approved limits of up to ₹50 lakh at the maximum, with consistent, audit-ready documentation on every file.</p>
+            <div class="uw-tags"><span>Credit policy</span><span>Risk-based decisioning</span><span>Limits up to ₹50 lakh</span><span>Audit-ready files</span></div>
+          </div></div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -890,9 +1020,11 @@
               <span class="when live">Jan 2026 — Present</span>
             </div>
             <ul>
-              <li>Credit-card credit underwriting &amp; application assessment</li>
-              <li>Employment and income verification</li>
-              <li>GMI / NMI calculation, bank-statement analysis</li>
+              <li>Credit-card applications assessed end to end against credit policy</li>
+              <li>Bureau check — repayment history, existing exposure, credit utilisation and recent enquiries</li>
+              <li>Employment and income verification; GMI / NMI calculated from income evidence</li>
+              <li>Bank-statement analysis — salary credits, existing liabilities and repayment behaviour</li>
+              <li>FOIR and repayment-capacity assessment; limits sized to verified income — approvals of up to ₹50 lakh at the maximum</li>
               <li>MIS &amp; TAT reporting — Excel, Pivot, Power Query, VBA</li>
             </ul>
           </div>
@@ -1020,10 +1152,10 @@
   var PROJECTS = [
     { id:"card-underwriting", name:"Credit-Card Underwriting", cat:"Standard Chartered Bank", theme:"theme-todo", kind:"grid",
       pill:"Assess", search:"Search application ID…", status:"", role:"Credit Employment Verification Analyst",
-      org:"Standard Chartered Bank", stack:["Credit Assessment","Risk Analysis","Policy Checks"],
-      desc:"Assessing credit-card applications end to end — applicant profile, income evidence and repayment capacity — and arriving at a clear, defensible credit decision on every file.",
-      features:["Application assessment against credit policy","Income and obligation analysis","Risk-based decisioning","Consistent, audit-ready documentation"],
-      captions:["Opening the application file","Checking income evidence","Weighing obligations vs income","Recording the credit decision"] },
+      org:"Standard Chartered Bank", stack:["Credit Assessment","Bureau & FOIR Checks","Risk Analysis","Policy Checks","Limits up to ₹50 lakh"],
+      desc:"Assessing credit-card applications end to end and arriving at a clear, defensible credit decision on every file. Each application is read as a whole — who the applicant is, where they work, what they truly earn, what they already owe, and how they have handled credit before — before any limit is set. The bureau record is checked for repayment history, existing credit exposure, utilisation and recent enquiries; income is verified and worked into GMI/NMI; and FOIR is assessed so total obligations stay within what the verified income can comfortably carry. Bank statements are read alongside to confirm salary credits and repayment behaviour. Across my underwriting work, from retail auto finance to credit cards, I have approved limits of up to ₹50 lakh at the maximum, always sized to verified income and real repayment capacity rather than the amount requested.",
+      features:["Application assessment against credit policy","Bureau history check — repayment track record and past conduct","Existing exposure, credit utilisation and recent enquiries reviewed","Employment and income verification before decisioning","GMI / NMI calculation from income evidence","FOIR assessment — total obligations against verified income","Bank-statement analysis — salary credits and repayment behaviour","Limit sizing matched to repayment capacity — approvals up to ₹50 lakh maximum","Risk-based decisioning on every file","Consistent, audit-ready documentation"],
+      captions:["Opening the application file","Checking bureau history","Verifying income and FOIR","Sizing the limit — up to ₹50 lakh"] },
     { id:"verification", name:"Employment & Income Verification", cat:"Verification", theme:"theme-rent", kind:"check",
       pill:"Verify", search:"Employer, salary credits…", status:"", role:"Credit Employment Verification Analyst",
       org:"Standard Chartered Bank", stack:["GMI / NMI","Bank-Statement Analysis","Employment Checks"],
@@ -1256,6 +1388,40 @@
     if(io) io.observe(el); else el.classList.add("in");
   });
   if(io) io.observe(big); else big.classList.add("in");
+
+  /* ---------- Underwriting steps: tap / hover / keyboard ---------- */
+  var uwSteps = document.getElementById("uwSteps");
+  if(uwSteps){
+    var uwItems = Array.prototype.slice.call(uwSteps.querySelectorAll(".uw-step"));
+    var uwHeads = uwItems.map(function(s){ return s.querySelector(".uw-step-head"); });
+    function uwActivate(idx){
+      uwItems.forEach(function(step, i){
+        var on = i === idx;
+        step.classList.toggle("open", on);
+        uwHeads[i].setAttribute("aria-expanded", on ? "true" : "false");
+      });
+      /* progress line fills up to the active step's dot */
+      uwSteps.style.setProperty("--fill", uwItems.length > 1 ? (idx / (uwItems.length - 1)) : 1);
+    }
+    uwHeads.forEach(function(head, i){
+      head.addEventListener("click", function(){
+        /* tapping the open step closes it; tapping another opens that one */
+        if(uwItems[i].classList.contains("open")){
+          uwItems[i].classList.remove("open");
+          head.setAttribute("aria-expanded", "false");
+        } else {
+          uwActivate(i);
+        }
+      });
+      if(finePointer){
+        head.addEventListener("mouseenter", function(){ uwActivate(i); });
+      }
+      head.addEventListener("focus", function(){
+        if(finePointer) uwActivate(i);
+      });
+    });
+    uwActivate(0);
+  }
 
   /* ---------- Hover preview + View circle ---------- */
   var preview = document.getElementById("preview");
