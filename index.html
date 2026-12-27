@@ -64,7 +64,7 @@
 
   /* ============ HERO ============ */
   .hero{position:relative;color:#1c1d20;
-    background:radial-gradient(120% 95% at 50% 36%,#cbccd0 0%,#bdbec3 52%,#a9aab0 100%);min-height:100svh;
+    background:radial-gradient(120% 95% at 50% 36%,#c6c7cb 0%,#bfc0c5 55%,#b7b8bd 100%);min-height:100svh;
     overflow:hidden;display:flex;flex-direction:column}
   .topnav{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:center;
     padding:20px var(--pad);font-size:1rem;font-weight:500}
@@ -389,22 +389,29 @@
      is the photo's own light grey in both themes, so the
      background does not change either. The mask only softens
      the crop's edges into that grey, fading out below the belt. */
-  .portrait-still{height:106svh;bottom:-9svh;left:50%;transform:translateX(-50%);
+  /* Pushed a little back: ~11% smaller than the previous framing,
+     with more grey breathing space around the head and shoulders;
+     the head stays fully in frame and the belt sits just above
+     the marquee. Both suits share this one box, so they stay
+     identically aligned through the crossfade. */
+  .portrait-still{height:94svh;bottom:-2svh;left:50%;transform:translateX(-50%);
     object-fit:cover;object-position:center center;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),
-      linear-gradient(180deg,transparent,#000 3%,#000 86%,transparent 90%);
+      linear-gradient(180deg,transparent,#000 5%,#000 86%,transparent 90%);
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),
-      linear-gradient(180deg,transparent,#000 3%,#000 86%,transparent 90%);
+      linear-gradient(180deg,transparent,#000 5%,#000 86%,transparent 90%);
     mask-composite:intersect}
   @media (min-width:1025px){
-    /* Wide framing: head below the nav, belt just above the
-       marquee, the crop's lower edge behind it. */
-    .portrait-still{height:98svh;bottom:-2svh;
-      -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),
-        linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent);
-      mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),
-        linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent)}
+    /* Wide framing, also pushed a little back (~10% smaller):
+       head clear below the nav with grey space around it, belt
+       behind the marquee, the crop's lower edge below the fold. */
+    .portrait-still{height:88svh;bottom:-2svh;
+      /* Soft elliptical fade so the smaller crop melts into the
+         hero grey with no straight panel edges; the body itself
+         (centre of the wide crop) stays fully opaque. */
+      -webkit-mask-image:radial-gradient(ellipse 58% 70% at 50% 50%,#000 55%,transparent 90%);
+      mask-image:radial-gradient(ellipse 58% 70% at 50% 50%,#000 55%,transparent 90%)}
   }
   /* Suit follows the theme: the black-suit portrait sits underneath
      and the white-suit portrait fades over it. Light mode (default)
@@ -427,14 +434,14 @@
   /* ============ THEME (light / dark) ============ */
   :root{
     --bg:#fff; --surface:#fff; --soft:#3d3f44; --chip:#b9b9b9;
-    --hero1:#cbccd0; --hero2:#bdbec3; --hero3:#a9aab0;
+    --hero1:#c8c9ce; --hero2:#c0c1c6; --hero3:#b4b5ba;
     --btn:#1c1d20; --btn-ink:#fff; --footer:#1c1d20;
     --topbar:rgba(255,255,255,.88); --card:#f6f6f7;
   }
   html[data-theme="dark"]{
     --bg:#101114; --surface:#15161a; --ink:#f4f4f5; --muted:#a7a9ad;
     --line:#2b2d33; --soft:#d6d7da; --chip:#45484f;
-    --hero1:#cbccd0; --hero2:#bdbec3; --hero3:#a9aab0;
+    --hero1:#c8c9ce; --hero2:#c0c1c6; --hero3:#b4b5ba;
     --btn:#f4f4f5; --btn-ink:#1c1d20; --footer:#17181c;
     --topbar:rgba(16,17,20,.88); --card:#1a1b20;
   }
@@ -442,7 +449,7 @@
   /* Hero backdrop is the portrait's light grey in both themes:
      on toggle only the suit colour changes, nothing else, and
      the hero text stays dark ink on that grey in both. */
-  .hero{background:radial-gradient(120% 95% at 50% 36%,#cbccd0 0%,#bdbec3 52%,#a9aab0 100%);
+  .hero{background:radial-gradient(120% 95% at 50% 36%,#c6c7cb 0%,#bfc0c5 55%,#b7b8bd 100%);
     color:#1c1d20}
   .about{background:var(--bg);transition:background .55s ease}
   .offer p{color:var(--soft)}
@@ -641,6 +648,29 @@
   .resume-pages figure{border:1px solid var(--line);border-radius:14px;overflow:hidden;
     background:#fff;box-shadow:0 24px 60px rgba(20,21,24,.14)}
   .resume-pages img{width:100%;height:auto}
+
+  /* Hero text colour, per Ashwin: white in light mode, black in
+     dark mode — nav, role caption and the name marquee. The
+     backdrop stays light grey and the suit is white/black, so a
+     soft contrasting halo keeps the words readable over both:
+     a dark halo behind the white text in light mode, a light
+     halo behind the black text in dark mode (where it crosses
+     the black suit on phone). The "Located in" pill keeps its
+     own black chip in both themes. */
+  html:not([data-theme="dark"]) .hero{color:#fff}
+  html[data-theme="dark"] .hero{color:#000}
+  .topnav,.marquee{transition:color .55s ease,text-shadow .55s ease}
+  html:not([data-theme="dark"]) .topnav,
+  html:not([data-theme="dark"]) .hero-role,
+  html:not([data-theme="dark"]) .marquee{color:#fff;
+    text-shadow:0 1px 2px rgba(20,21,24,.8),0 2px 16px rgba(20,21,24,.55),0 0 34px rgba(20,21,24,.35)}
+  html[data-theme="dark"] .topnav,
+  html[data-theme="dark"] .hero-role,
+  html[data-theme="dark"] .marquee{color:#000;
+    text-shadow:0 1px 2px rgba(255,255,255,.85),0 2px 16px rgba(255,255,255,.6),0 0 34px rgba(255,255,255,.4)}
+  html:not([data-theme="dark"]) .navlinks a::after{background:#fff;
+    box-shadow:0 1px 6px rgba(20,21,24,.7)}
+  html[data-theme="dark"] .navlinks a::after{background:#000}
 
   @media print{
     #preloader,#burger,#sidenav,#preview,#viewcircle,.marquee,#progress,.theme-toggle,.skill-ticker{display:none!important}
