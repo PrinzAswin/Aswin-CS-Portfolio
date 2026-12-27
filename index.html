@@ -388,30 +388,36 @@
      moves: only the dress colour crossfades. The hero backdrop
      is the photo's own light grey in both themes, so the
      background does not change either. The mask only softens
-     the crop's edges into that grey, fading out below the belt. */
-  /* Pushed a little back and lifted a little higher
-     (bottom:-2svh → 1.5svh): grey breathing space around the
-     head and shoulders, head fully in frame, belt clear above
-     the marquee. Both suits share this one box, so they stay
-     identically aligned through the crossfade. */
-  .portrait-still{height:94svh;bottom:1.5svh;left:50%;transform:translateX(-50%);
+     the crop's edges into that grey, below the pocket hand. */
+  /* Expanded a little downward, head position kept: height
+     94svh → 97svh with bottom 1.5svh → -1.5svh, so the top of
+     the frame (and the head) stays exactly where it was while
+     the framing reaches a bit below the belt. The mask now
+     stays solid to 96% instead of fading at the belt, so his
+     right (pocket) hand below the belt is fully visible; only
+     the very bottom edge melts into the hero grey. Both suits
+     share this one box, so they stay identically aligned
+     through the crossfade. */
+  .portrait-still{height:97svh;bottom:-1.5svh;left:50%;transform:translateX(-50%);
     object-fit:cover;object-position:center center;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),
-      linear-gradient(180deg,transparent,#000 5%,#000 86%,transparent 90%);
+      linear-gradient(180deg,transparent,#000 5%,#000 96%,transparent 100%);
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),
-      linear-gradient(180deg,transparent,#000 5%,#000 86%,transparent 90%);
+      linear-gradient(180deg,transparent,#000 5%,#000 96%,transparent 100%);
     mask-composite:intersect}
   @media (min-width:1025px){
-    /* Wide framing, also pushed a little back and lifted the
-       same amount: head fully in frame below the nav with grey
-       space around it, belt above the marquee. */
-    .portrait-still{height:88svh;bottom:1.5svh;
-      /* Soft elliptical fade so the smaller crop melts into the
-         hero grey with no straight panel edges; the body itself
-         (centre of the wide crop) stays fully opaque. */
-      -webkit-mask-image:radial-gradient(ellipse 58% 70% at 50% 50%,#000 55%,transparent 90%);
-      mask-image:radial-gradient(ellipse 58% 70% at 50% 50%,#000 55%,transparent 90%)}
+    /* Wide framing, expanded the same way: height 88svh →
+       91svh with bottom 1.5svh → -1.5svh, so the head stays
+       exactly where it was and the frame reaches below the
+       belt, right (pocket) hand visible. */
+    .portrait-still{height:91svh;bottom:-1.5svh;
+      /* Soft elliptical fade so the crop melts into the hero
+         grey with no straight panel edges; enlarged downward
+         so the belt and the pocket hand below it stay fully
+         opaque. */
+      -webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 52%,#000 62%,transparent 94%);
+      mask-image:radial-gradient(ellipse 62% 78% at 50% 52%,#000 62%,transparent 94%)}
   }
   /* Suit follows the theme: the black-suit portrait sits underneath
      and the white-suit portrait fades over it. Light mode (default)
@@ -649,20 +655,23 @@
     background:#fff;box-shadow:0 24px 60px rgba(20,21,24,.14)}
   .resume-pages img{width:100%;height:auto}
 
-  /* Hero text colour, per Ashwin: white in light mode, black in
-     dark mode — nav, role caption and the name marquee, with no
-     shadow or halo behind the words in either theme. The
-     "Located in" pill keeps its own black chip in both themes.
-     Colour flips in step with the 0.58s suit crossfade. */
+  /* Hero text colour, per Ashwin: nav and the name marquee are
+     white in light mode, black in dark mode — but the role
+     caption below the arrow ("Credit Employment Verification
+     Analyst") is the opposite: black in light mode, white in
+     dark mode. No shadow or halo behind the words in either
+     theme. The "Located in" pill keeps its own black chip in
+     both themes. Colour flips in step with the 0.58s suit
+     crossfade. */
   html:not([data-theme="dark"]) .hero{color:#fff}
   html[data-theme="dark"] .hero{color:#000}
   .topnav,.marquee,.hero-role{transition:color .58s ease}
   html:not([data-theme="dark"]) .topnav,
-  html:not([data-theme="dark"]) .hero-role,
   html:not([data-theme="dark"]) .marquee{color:#fff;text-shadow:none}
   html[data-theme="dark"] .topnav,
-  html[data-theme="dark"] .hero-role,
   html[data-theme="dark"] .marquee{color:#000;text-shadow:none}
+  html:not([data-theme="dark"]) .hero-role{color:#000;text-shadow:none}
+  html[data-theme="dark"] .hero-role{color:#fff;text-shadow:none}
   html:not([data-theme="dark"]) .navlinks a::after{background:#fff;box-shadow:none}
   html[data-theme="dark"] .navlinks a::after{background:#000;box-shadow:none}
 
