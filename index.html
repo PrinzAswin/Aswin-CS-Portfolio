@@ -752,11 +752,68 @@
     .uw-step .dot::after{transform:scale(1)}
   }
 
+
+  /* ============ WHOLE WORK-AREAS INTERACTIVITY ============ */
+  .offer{cursor:pointer;border-radius:18px;padding-left:14px;padding-right:14px;margin:0 -14px;
+    transition:background .4s,transform .5s var(--ease)}
+  .offer:hover,.offer.open{background:var(--card);transform:translateY(-4px)}
+  .offer-more{display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .6s var(--ease),opacity .45s ease}
+  .offer-more>div{overflow:hidden;min-height:0}
+  .offer.open .offer-more{grid-template-rows:1fr;opacity:1}
+  .offer-more p{margin-top:14px}
+  .offer-explore{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:600;color:var(--blue)}
+  .offer-explore i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;
+    border-radius:50%;border:1px solid var(--blue);transition:transform .45s var(--ease),background .3s,color .3s}
+  .offer:hover .offer-explore i,.offer.open .offer-explore i{background:var(--blue);color:#fff;transform:translateY(3px)}
+  .offer .tap-hint{margin-top:14px;font-size:.85rem;color:var(--muted)}
+  .offer.open .tap-hint{opacity:0}
+
+  /* vehicle-type selector (Retail Auto Finance panel) */
+  .veh-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+  .veh-tab{border:1px solid var(--chip);border-radius:999px;padding:11px 18px;font-weight:600;font-size:.94rem;
+    min-height:46px;transition:background .3s,color .3s,border-color .3s,transform .35s var(--ease)}
+  .veh-tab:hover{transform:translateY(-3px);border-color:var(--blue);color:var(--blue)}
+  .veh-tab.active{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-3px)}
+  .veh-detail{margin-top:18px;border:1px solid var(--line);border-radius:18px;padding:20px 22px;
+    background:var(--bg);transition:background .55s ease,border-color .35s}
+  .veh-detail.swap{animation:vehSwap .55s var(--ease)}
+  @keyframes vehSwap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .veh-detail h4{font-size:1.2rem;font-weight:600;letter-spacing:-.015em}
+  .veh-detail h4 em{font-style:normal;color:var(--blue)}
+  .veh-detail p{margin-top:8px;color:var(--soft);line-height:1.62}
+  .af-panel{margin-top:clamp(26px,3.5vw,40px)}
+
+  /* project rows: animated arrow disc */
+  .prow .meta{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .prow-arrow{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;
+    border:1px solid var(--chip);font-size:1.15rem;color:var(--muted);
+    transition:transform .5s var(--ease),background .35s,color .35s,border-color .35s}
+  .prow button:hover .prow-arrow,.prow button:focus-visible .prow-arrow{
+    background:var(--blue);border-color:var(--blue);color:#fff;transform:rotate(45deg) scale(1.08)}
+  @media (max-width:1024px){.prow .meta{align-items:flex-start;flex-direction:row;flex-wrap:wrap;align-items:center}}
+
+  /* timeline cards: tap to pin */
+  .tl-card{cursor:pointer}
+  .tl-card.pinned{border-color:var(--blue);transform:translateY(-5px);
+    box-shadow:0 24px 50px rgba(69,92,233,.16)}
+  .tl-card li{transition:transform .4s var(--ease),color .3s}
+  .tl-card:hover li,.tl-card.pinned li{transform:translateX(5px)}
+  .tl-hint{max-width:1100px;margin:0 auto 18px;color:var(--muted);font-size:.92rem}
+
+  /* detail overlay lists/chips respond too */
+  .feat li{transition:transform .4s var(--ease),color .3s}
+  .feat li:hover{transform:translateX(8px);color:var(--blue)}
+  .chips span{transition:background .3s,color .3s,border-color .3s,transform .35s var(--ease)}
+  .chips span:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-3px)}
+  .skill-chips span.on{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-4px) rotate(-1.5deg)}
+
   @media print{
     #preloader,#burger,#sidenav,#preview,#viewcircle,.marquee,#progress,.theme-toggle,.skill-ticker{display:none!important}
     .reveal,.skill-chips span{opacity:1!important;transform:none!important}
     .uw-step-body{grid-template-rows:1fr!important;opacity:1!important}
-    .uw-step-head .chev,.uw-hint{display:none!important}
+    .uw-step-head .chev,.uw-hint,.offer .tap-hint{display:none!important}
+    .offer-more{grid-template-rows:1fr!important;opacity:1!important}
     .hero{min-height:auto}.portrait{position:static;transform:none;height:420px;margin:0 auto}
     /* print only the suit matching the current theme */
     html[data-theme="dark"] .portrait-light{display:none}
@@ -891,6 +948,11 @@
         </svg>
         <h3>Credit Underwriting</h3>
         <p>Assessing credit-card and retail loan applications end to end — borrower profile, bureau history, verified income, existing obligations and FOIR, judged on evidence against credit policy. Limits sized to what the applicant can truly sustain, with approvals of up to ₹50 lakh at the maximum.</p>
+        <div class="offer-more"><div>
+          <p>From the first bureau check to the final limit, every step below is one I work through on each file — tap through the decision, step by step.</p>
+          <a class="offer-explore" href="#uwPanel">Walk through my underwriting <i aria-hidden="true">↓</i></a>
+        </div></div>
+        <p class="tap-hint">Tap to explore +</p>
       </article>
       <article class="offer reveal">
         <p class="num">02</p>
@@ -899,6 +961,11 @@
         </svg>
         <h3>Employment &amp; Income Verification</h3>
         <p>Verifying where an applicant works and what they truly earn — GMI/NMI calculation and bank-statement analysis that stands up to audit.</p>
+        <div class="offer-more"><div>
+          <p>Salary credits, existing obligations and repayment behaviour are read together, so the income behind a decision is real, sustainable and audit-ready.</p>
+          <a class="offer-explore" href="#work/verification">Open verification in detail <i aria-hidden="true">↗</i></a>
+        </div></div>
+        <p class="tap-hint">Tap to explore +</p>
       </article>
       <article class="offer reveal">
         <p class="num">03</p>
@@ -907,6 +974,11 @@
         </svg>
         <h3>Data &amp; MIS Reporting</h3>
         <p>MIS and TAT reporting with Advanced Excel, Pivot Tables, Power Query and VBA — plus SQL, Tableau and Power BI for clear credit insight.</p>
+        <div class="offer-more"><div>
+          <p>Daily MIS and turnaround-time tracking keep every file visible — where it stands, how long it has waited, and what needs attention first.</p>
+          <a class="offer-explore" href="#work/mis-reporting">Open reporting in detail <i aria-hidden="true">↗</i></a>
+        </div></div>
+        <p class="tap-hint">Tap to explore +</p>
       </article>
     </div>
 
@@ -969,6 +1041,71 @@
         </li>
       </ol>
     </div>
+    <!-- Second work area, in detail: retail auto finance at Toyota Financial Services -->
+    <div class="uw-panel af-panel reveal" id="afPanel">
+      <div class="uw-intro">
+        <p class="cap">Retail auto finance, in detail</p>
+        <h3>How I financed<br><em>Toyota</em> cars</h3>
+        <p>At Toyota Financial Services India I worked retail auto finance end to end — from preparing the credit appraisal to the final quality check before a car went home with its owner. Pick a vehicle type, then walk through my process.</p>
+        <div class="veh-tabs" id="vehTabs" role="tablist" aria-label="Vehicle types I financed">
+          <button class="veh-tab active" type="button" role="tab" aria-selected="true" data-veh="0">New Toyota cars</button>
+          <button class="veh-tab" type="button" role="tab" aria-selected="false" data-veh="1">Used cars</button>
+          <button class="veh-tab" type="button" role="tab" aria-selected="false" data-veh="2">Fleet cars</button>
+          <button class="veh-tab" type="button" role="tab" aria-selected="false" data-veh="3">Demo cars</button>
+        </div>
+        <div class="veh-detail" id="vehDetail" aria-live="polite">
+          <h4 id="vehTitle">New Toyota cars — <em>all models</em></h4>
+          <p id="vehText">Brand-new Toyota cars across the model range. The loan is appraised against the on-road value of the car and, above all, the borrower’s verified income and repayment capacity — so the EMI stays comfortable for the full tenure.</p>
+        </div>
+        <p class="uw-hint">Tap a vehicle type, then tap or hover each process step ↓</p>
+      </div>
+      <ol class="uw-steps" id="afSteps">
+        <li class="uw-step reveal open" style="--d:0ms">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="true" aria-controls="afBody1">
+            <span class="titles"><span class="no">STEP 01</span><h4>CAM preparation</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="afBody1"><div>
+            <p>Every case began with the Credit Appraisal Memo (CAM) I prepared — borrower profile, verified income, existing obligations, bureau conduct and the vehicle details, brought together into one clear case that presents the strengths, the risks and my recommendation for the credit decision.</p>
+            <div class="uw-tags"><span>Credit Appraisal Memo</span><span>Borrower profile</span><span>Vehicle details</span><span>Recommendation</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step reveal" style="--d:120ms">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="afBody2">
+            <span class="titles"><span class="no">STEP 02</span><h4>Credit assessment</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="afBody2"><div>
+            <p>The application was assessed on evidence: bureau history and repayment behaviour, income and bank statements, existing liabilities against repayment capacity, and the loan amount against the value of the car — new, used, fleet or demo — judged against credit policy before sanction.</p>
+            <div class="uw-tags"><span>Bureau &amp; repayment history</span><span>Income &amp; bank statements</span><span>Repayment capacity</span><span>Loan vs vehicle value</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step reveal" style="--d:240ms">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="afBody3">
+            <span class="titles"><span class="no">STEP 03</span><h4>Disbursement</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="afBody3"><div>
+            <p>After sanction, I handled the post-sanction and disbursement operations — confirming every sanction condition and document was complete and correct before the loan amount was released, so delivery of the car was never held up by paperwork.</p>
+            <div class="uw-tags"><span>Post-sanction checks</span><span>Documentation</span><span>Conditions fulfilled</span><span>Loan release</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step reveal" style="--d:360ms">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="afBody4">
+            <span class="titles"><span class="no">STEP 04</span><h4>Quality checker</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="afBody4"><div>
+            <p>As quality checker, I gave files a final, independent review — accuracy of the CAM and assessment, completeness of documents, and compliance with policy — catching errors before they could become audit findings, and keeping every file clean and audit-ready.</p>
+            <div class="uw-tags"><span>Final file review</span><span>Accuracy &amp; completeness</span><span>Policy compliance</span><span>Audit-ready files</span></div>
+          </div></div>
+        </li>
+      </ol>
+    </div>
   </section>
 
   <!-- SKILLS / TOOLKIT -->
@@ -1007,6 +1144,7 @@
   <section class="experience" id="experience">
     <div class="exp-wrap">
       <p class="cap cap-line reveal">Experience timeline</p>
+      <p class="tl-hint reveal">Tap a card to pin it — every role, in full ↓</p>
       <div class="timeline" id="timeline">
         <span class="tl-fill" id="tlFill" aria-hidden="true"></span>
         <article class="tl-item now reveal">
@@ -1040,9 +1178,11 @@
               <span class="when">Aug 2024 — Jan 2026</span>
             </div>
             <ul>
-              <li>Retail auto-finance credit appraisal &amp; underwriting</li>
-              <li>Borrower profile and repayment-capacity assessment</li>
-              <li>Vehicle-loan credit decisions</li>
+              <li>Retail auto finance for new Toyota cars (all models), used cars, fleet cars and demo cars</li>
+              <li>CAM preparation — borrower profile, income, obligations and vehicle details in one appraisal memo</li>
+              <li>Credit assessment — bureau, repayment capacity and loan against vehicle value</li>
+              <li>Post-sanction disbursement operations — conditions and documents verified before release</li>
+              <li>Quality checker — final review for accuracy, completeness and policy compliance</li>
             </ul>
           </div>
         </article>
@@ -1164,10 +1304,10 @@
       captions:["Verifying the employer","Reading salary credits","Calculating GMI / NMI","Confirming verified income"] },
     { id:"auto-finance", name:"Retail Auto Finance", cat:"Toyota Financial Services", theme:"theme-shop", kind:"grid",
       pill:"Appraise", search:"Vehicle loan applications…", status:"", role:"CAM Officer & Underwriter",
-      org:"Toyota Financial Services India", stack:["Credit Appraisal","CAM","Underwriting"],
-      desc:"Retail vehicle-loan underwriting at Toyota Financial Services — appraising borrower profiles and repayment capacity so good customers get their cars and the book stays healthy.",
-      features:["Credit appraisal (CAM) preparation","Borrower profile assessment","Repayment-capacity evaluation","Vehicle-loan underwriting decisions"],
-      captions:["Reviewing the loan application","Appraising the borrower profile","Checking repayment capacity","Underwriting decision"] },
+      org:"Toyota Financial Services India", stack:["CAM Preparation","Credit Assessment","Disbursement","Quality Checker","New · Used · Fleet · Demo"],
+      desc:"Retail auto finance at Toyota Financial Services India, worked end to end: new Toyota cars across all models, used cars, fleet cars and demo cars. I prepared the Credit Appraisal Memo (CAM) for each case, assessed the credit on bureau history, verified income, repayment capacity and loan against vehicle value, handled post-sanction disbursement once every condition and document was verified, and acted as quality checker — a final review for accuracy, completeness and policy compliance — so good customers got their cars and every file stayed audit-ready.",
+      features:["New Toyota cars — all models","Used cars, fleet cars and demo cars","CAM preparation — borrower, income, obligations and vehicle in one memo","Credit assessment — bureau, repayment capacity, loan vs vehicle value","Disbursement — post-sanction conditions and documents verified before release","Quality checker — final accuracy, completeness and policy review"],
+      captions:["Preparing the CAM","Assessing the credit","Verifying before disbursement","Quality check — file audit-ready"] },
     { id:"mis-reporting", name:"MIS & TAT Reporting", cat:"Data & Automation", theme:"theme-gram", kind:"check",
       pill:"Report", search:"Daily MIS, TAT tracker…", status:"", role:"Reporting & Automation",
       org:"Standard Chartered Bank", stack:["Advanced Excel","Pivot Tables","Power Query","VBA","SQL","Power BI","Tableau"],
@@ -1209,7 +1349,7 @@
       '<button type="button" data-project="'+p.id+'" aria-label="Open '+p.name+' details">'+
         '<span class="thumb" aria-hidden="true">'+mockHTML(p)+'</span>'+
         '<h3>'+p.name+'</h3>'+
-        '<span class="meta"><span class="cat">'+p.cat+'</span>'+
+        '<span class="meta"><span class="cat">'+p.cat+'</span><span class="prow-arrow" aria-hidden="true">↗</span>'+
         (p.status ? '<br><span class="status">'+p.status+'</span>' : '')+
         '</span>'+
       '</button>';
@@ -1389,39 +1529,101 @@
   });
   if(io) io.observe(big); else big.classList.add("in");
 
-  /* ---------- Underwriting steps: tap / hover / keyboard ---------- */
-  var uwSteps = document.getElementById("uwSteps");
-  if(uwSteps){
-    var uwItems = Array.prototype.slice.call(uwSteps.querySelectorAll(".uw-step"));
-    var uwHeads = uwItems.map(function(s){ return s.querySelector(".uw-step-head"); });
-    function uwActivate(idx){
-      uwItems.forEach(function(step, i){
+  /* ---------- Work-area steps (every panel): tap / hover / keyboard ---------- */
+  document.querySelectorAll(".uw-steps").forEach(function(stepsEl){
+    var items = Array.prototype.slice.call(stepsEl.querySelectorAll(".uw-step"));
+    var heads = items.map(function(s){ return s.querySelector(".uw-step-head"); });
+    function activate(idx){
+      items.forEach(function(step, i){
         var on = i === idx;
         step.classList.toggle("open", on);
-        uwHeads[i].setAttribute("aria-expanded", on ? "true" : "false");
+        heads[i].setAttribute("aria-expanded", on ? "true" : "false");
       });
       /* progress line fills up to the active step's dot */
-      uwSteps.style.setProperty("--fill", uwItems.length > 1 ? (idx / (uwItems.length - 1)) : 1);
+      stepsEl.style.setProperty("--fill", items.length > 1 ? (idx / (items.length - 1)) : 1);
     }
-    uwHeads.forEach(function(head, i){
+    heads.forEach(function(head, i){
       head.addEventListener("click", function(){
         /* tapping the open step closes it; tapping another opens that one */
-        if(uwItems[i].classList.contains("open")){
-          uwItems[i].classList.remove("open");
+        if(items[i].classList.contains("open")){
+          items[i].classList.remove("open");
           head.setAttribute("aria-expanded", "false");
         } else {
-          uwActivate(i);
+          activate(i);
         }
       });
       if(finePointer){
-        head.addEventListener("mouseenter", function(){ uwActivate(i); });
+        head.addEventListener("mouseenter", function(){ activate(i); });
       }
       head.addEventListener("focus", function(){
-        if(finePointer) uwActivate(i);
+        if(finePointer) activate(i);
       });
     });
-    uwActivate(0);
+    activate(0);
+  });
+
+  /* ---------- Vehicle-type selector (Retail Auto Finance) ---------- */
+  var VEHICLES = [
+    { title:'New Toyota cars — <em>all models</em>',
+      text:"Brand-new Toyota cars across the model range. The loan is appraised against the on-road value of the car and, above all, the borrower\u2019s verified income and repayment capacity — so the EMI stays comfortable for the full tenure." },
+    { title:'Used cars — <em>pre-owned</em>',
+      text:"Pre-owned cars, where the appraisal leans harder on the vehicle itself: its age, condition and market value set how much can safely be lent, alongside the borrower\u2019s profile, bureau conduct and repayment capacity." },
+    { title:'Fleet cars — <em>business use</em>',
+      text:"Cars financed for fleet and business use. Here the assessment looks at the business behind the vehicle — its profile and the income the fleet generates — so repayments are supported by real, ongoing cash flow." },
+    { title:'Demo cars — <em>dealer demos</em>',
+      text:"Dealer demo cars — nearly new, lightly driven. The appraisal balances the car\u2019s demo status and value against the borrower\u2019s verified income and obligations, with the same CAM, assessment and quality-check discipline as every file." }
+  ];
+  var vehTabs = document.getElementById("vehTabs");
+  if(vehTabs){
+    var vehDetail = document.getElementById("vehDetail");
+    var vehTitle = document.getElementById("vehTitle");
+    var vehText = document.getElementById("vehText");
+    var vehBtns = Array.prototype.slice.call(vehTabs.querySelectorAll(".veh-tab"));
+    function selectVehicle(idx){
+      vehBtns.forEach(function(b, i){
+        b.classList.toggle("active", i === idx);
+        b.setAttribute("aria-selected", i === idx ? "true" : "false");
+      });
+      vehTitle.innerHTML = VEHICLES[idx].title;
+      vehText.textContent = VEHICLES[idx].text;
+      vehDetail.classList.remove("swap");
+      void vehDetail.offsetWidth; /* restart the swap animation */
+      vehDetail.classList.add("swap");
+    }
+    vehBtns.forEach(function(btn, i){
+      btn.addEventListener("click", function(){ selectVehicle(i); });
+      if(finePointer) btn.addEventListener("mouseenter", function(){ selectVehicle(i); });
+      btn.addEventListener("focus", function(){ if(finePointer) selectVehicle(i); });
+    });
   }
+
+  /* ---------- Offer cards: tap / hover to expand ---------- */
+  document.querySelectorAll(".offer").forEach(function(card){
+    card.addEventListener("click", function(e){
+      if(e.target.closest("a")) return;
+      var wasOpen = card.classList.contains("open");
+      document.querySelectorAll(".offer.open").forEach(function(o){ o.classList.remove("open"); });
+      if(!wasOpen) card.classList.add("open");
+    });
+    if(finePointer){
+      card.addEventListener("mouseenter", function(){ card.classList.add("open"); });
+      card.addEventListener("mouseleave", function(){ card.classList.remove("open"); });
+    }
+  });
+
+  /* ---------- Timeline cards: tap to pin ---------- */
+  document.querySelectorAll(".tl-card").forEach(function(card){
+    card.addEventListener("click", function(){
+      var wasPinned = card.classList.contains("pinned");
+      document.querySelectorAll(".tl-card.pinned").forEach(function(c){ c.classList.remove("pinned"); });
+      if(!wasPinned) card.classList.add("pinned");
+    });
+  });
+
+  /* ---------- Skill chips: tap toggles on touch ---------- */
+  document.querySelectorAll(".skill-chips span").forEach(function(chip){
+    chip.addEventListener("click", function(){ chip.classList.toggle("on"); });
+  });
 
   /* ---------- Hover preview + View circle ---------- */
   var preview = document.getElementById("preview");
