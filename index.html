@@ -367,7 +367,13 @@
     .hero-role{bottom:21svh;max-width:230px}
     .hero-role p{font-size:1.25rem}
     .marquee span{font-size:4.6rem}
-    #burger{width:60px;height:60px;top:16px;right:16px}
+    #burger{width:60px;height:60px;top:16px;right:16px;
+      transition:transform .32s var(--ease),opacity .22s ease,background .3s}
+    /* While the page is scrolling, tuck the burger out of the way so it
+       never covers body text; it returns once scrolling stops. */
+    #burger.scrolling:not(.open){transform:translateY(-96px) scale(.6);
+      opacity:0;pointer-events:none;
+      transition:transform .16s var(--ease),opacity .1s ease}
     .about-btn-row{justify-content:center;padding-right:0}
     .prow h3{font-size:2.05rem}
     .prow .thumb{height:190px}
@@ -1006,7 +1012,13 @@
   var burger = document.getElementById("burger");
   var sidenav = document.getElementById("sidenav");
   var detailOpen = false;
+  var burgerMQ = window.matchMedia("(max-width:640px)");
+  var burgerIdleTimer = null;
   function setNav(open){
+    if(open){
+      clearTimeout(burgerIdleTimer);
+      burger.classList.remove("scrolling");
+    }
     sidenav.classList.toggle("open", open);
     burger.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", open ? "true" : "false");
@@ -1037,6 +1049,17 @@
     var y = window.scrollY;
     if(Math.abs(y - lastScroll) > 4){ mdir = (y > lastScroll) ? -1 : 1; lastScroll = y; }
     burger.classList.toggle("show", y > window.innerHeight * 0.75 && !detailOpen);
+    /* On narrow screens, hide the burger while scrolling so it cannot
+       cover text; bring it back shortly after scrolling stops. */
+    if(burgerMQ.matches && !sidenav.classList.contains("open")){
+      burger.classList.add("scrolling");
+      clearTimeout(burgerIdleTimer);
+      burgerIdleTimer = setTimeout(function(){
+        burger.classList.remove("scrolling");
+      }, 650);
+    } else {
+      burger.classList.remove("scrolling");
+    }
   }, {passive:true});
   requestAnimationFrame(marqueeLoop);
 
