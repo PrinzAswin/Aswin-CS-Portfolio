@@ -102,7 +102,7 @@
      so on laptop the role text (beside the portrait, over that
      backdrop) is dark ink in both. On phone/tablet it sits over
      the suit itself, so there it follows the suit — see below. */
-  .hero-role{color:#23252a;transition:color .55s ease}
+  .hero-role{color:#23252a;transition:color .58s ease}
   .hero-role p{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.35;font-weight:500;letter-spacing:-.01em}
 
   .marquee{position:absolute;left:0;right:0;bottom:1.5vh;z-index:4;overflow:hidden;
@@ -389,12 +389,12 @@
      is the photo's own light grey in both themes, so the
      background does not change either. The mask only softens
      the crop's edges into that grey, fading out below the belt. */
-  /* Pushed a little back: ~11% smaller than the previous framing,
-     with more grey breathing space around the head and shoulders;
-     the head stays fully in frame and the belt sits just above
+  /* Pushed a little back and lifted a little higher
+     (bottom:-2svh → 1.5svh): grey breathing space around the
+     head and shoulders, head fully in frame, belt clear above
      the marquee. Both suits share this one box, so they stay
      identically aligned through the crossfade. */
-  .portrait-still{height:94svh;bottom:-2svh;left:50%;transform:translateX(-50%);
+  .portrait-still{height:94svh;bottom:1.5svh;left:50%;transform:translateX(-50%);
     object-fit:cover;object-position:center center;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),
       linear-gradient(180deg,transparent,#000 5%,#000 86%,transparent 90%);
@@ -403,10 +403,10 @@
       linear-gradient(180deg,transparent,#000 5%,#000 86%,transparent 90%);
     mask-composite:intersect}
   @media (min-width:1025px){
-    /* Wide framing, also pushed a little back (~10% smaller):
-       head clear below the nav with grey space around it, belt
-       behind the marquee, the crop's lower edge below the fold. */
-    .portrait-still{height:88svh;bottom:-2svh;
+    /* Wide framing, also pushed a little back and lifted the
+       same amount: head fully in frame below the nav with grey
+       space around it, belt above the marquee. */
+    .portrait-still{height:88svh;bottom:1.5svh;
       /* Soft elliptical fade so the smaller crop melts into the
          hero grey with no straight panel edges; the body itself
          (centre of the wide crop) stays fully opaque. */
@@ -421,7 +421,7 @@
      first paint, so the right suit shows immediately on load. */
   .portrait-dark{z-index:1}
   .portrait-light{z-index:2;opacity:1;will-change:opacity;
-    transition:opacity .9s cubic-bezier(.4,0,.2,1)}
+    transition:opacity .58s ease}
   html[data-theme="dark"] .portrait-light{opacity:0}
   @media (max-width:1024px){
     /* On phone/tablet the role text sits over the suit itself:
@@ -650,27 +650,21 @@
   .resume-pages img{width:100%;height:auto}
 
   /* Hero text colour, per Ashwin: white in light mode, black in
-     dark mode — nav, role caption and the name marquee. The
-     backdrop stays light grey and the suit is white/black, so a
-     soft contrasting halo keeps the words readable over both:
-     a dark halo behind the white text in light mode, a light
-     halo behind the black text in dark mode (where it crosses
-     the black suit on phone). The "Located in" pill keeps its
-     own black chip in both themes. */
+     dark mode — nav, role caption and the name marquee, with no
+     shadow or halo behind the words in either theme. The
+     "Located in" pill keeps its own black chip in both themes.
+     Colour flips in step with the 0.58s suit crossfade. */
   html:not([data-theme="dark"]) .hero{color:#fff}
   html[data-theme="dark"] .hero{color:#000}
-  .topnav,.marquee{transition:color .55s ease,text-shadow .55s ease}
+  .topnav,.marquee,.hero-role{transition:color .58s ease}
   html:not([data-theme="dark"]) .topnav,
   html:not([data-theme="dark"]) .hero-role,
-  html:not([data-theme="dark"]) .marquee{color:#fff;
-    text-shadow:0 1px 2px rgba(20,21,24,.8),0 2px 16px rgba(20,21,24,.55),0 0 34px rgba(20,21,24,.35)}
+  html:not([data-theme="dark"]) .marquee{color:#fff;text-shadow:none}
   html[data-theme="dark"] .topnav,
   html[data-theme="dark"] .hero-role,
-  html[data-theme="dark"] .marquee{color:#000;
-    text-shadow:0 1px 2px rgba(255,255,255,.85),0 2px 16px rgba(255,255,255,.6),0 0 34px rgba(255,255,255,.4)}
-  html:not([data-theme="dark"]) .navlinks a::after{background:#fff;
-    box-shadow:0 1px 6px rgba(20,21,24,.7)}
-  html[data-theme="dark"] .navlinks a::after{background:#000}
+  html[data-theme="dark"] .marquee{color:#000;text-shadow:none}
+  html:not([data-theme="dark"]) .navlinks a::after{background:#fff;box-shadow:none}
+  html[data-theme="dark"] .navlinks a::after{background:#000;box-shadow:none}
 
   @media print{
     #preloader,#burger,#sidenav,#preview,#viewcircle,.marquee,#progress,.theme-toggle,.skill-ticker{display:none!important}
