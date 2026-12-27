@@ -386,18 +386,21 @@
   /* Hero still: full-black-suit arms-crossed portrait on the
      light-grey backdrop, filling the full-screen hero — wide
      framing on laptop/desktop, vertical on phone/tablet (see the
-     <picture> in the hero). The image spans the hero's full
-     height (top and bottom flush), so he is fully visible from
-     head to belly with the crossed arms in frame on every
-     screen; on a 16:9 laptop the wide shot also fills the full
-     width, and where the image is narrower than the hero the
-     side mask fades its grey backdrop into the hero gradient. */
-  .portrait-still{height:100svh;bottom:0;left:50%;object-fit:cover;object-position:center 18%;
+     <picture> in the hero). The image is scaled a touch past the
+     hero's height and lifted so the body sits a little higher:
+     the head stays fully in frame (its top lands ~8svh below the
+     hero top) with head-to-belly and the crossed arms visible on
+     every screen, while the image bottom stays tucked behind
+     the marquee, its last edge softened by the mask fade. On a
+     16:9 laptop the wide shot also fills the full width, and
+     where the image is narrower than the hero the side mask
+     fades its grey backdrop into the hero gradient. */
+  .portrait-still{height:104.5svh;bottom:1.5svh;left:50%;object-fit:cover;object-position:center 18%;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),
-      linear-gradient(180deg,transparent,#000 10%);
+      linear-gradient(180deg,transparent,#000 10%,#000 96.5%,transparent);
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),
-      linear-gradient(180deg,transparent,#000 10%);
+      linear-gradient(180deg,transparent,#000 10%,#000 96.5%,transparent);
     mask-composite:intersect}
 
   /* ============ THEME (light / dark) ============ */
