@@ -755,6 +755,53 @@
 
   /* ============ DETAIL-VIEW PANEL INTERACTIVITY ============ */
   #detail .uw-panel{max-width:none;margin-bottom:clamp(32px,4.5vw,52px)}
+  /* Scroll-driven timeline (detail panels only): the blue line's
+     fill is set every animation frame from the detail scroller's
+     position — damped in JS so it glides both ways, up and down,
+     tracking exactly how far the reading line has travelled
+     through the steps. No CSS transition on the fill itself:
+     the JS damping is the smoothing, and a transition on top
+     would make it lag behind the scroll. */
+  #detail{overscroll-behavior:contain}
+  #detail .uw-steps::after{transition:none;will-change:transform;border-radius:2px}
+  #detail .uw-fill-head{position:absolute;left:12px;z-index:2;width:13px;height:13px;
+    border-radius:50%;background:var(--blue);border:2.5px solid var(--card);
+    box-shadow:0 0 0 1.5px var(--blue);pointer-events:none;will-change:top;
+    top:calc(14px + var(--fill,0) * (100% - 28px));
+    transform:translate(-50%,-50%)}
+  #detail .uw-fill-head::after{content:"";position:absolute;inset:-8px;border-radius:50%;
+    border:2px solid var(--blue);opacity:0;animation:pulsering 2.2s ease-out infinite}
+  #detail .uw-step{scroll-margin-top:110px;transition:opacity .45s ease}
+  #detail .uw-step .no{transition:color .35s,opacity .35s;opacity:.55}
+  #detail .uw-step.in .no,#detail .uw-step.current .no,#detail .uw-step.open .no{opacity:1}
+  #detail .uw-step.current h4{color:var(--blue);transform:translateX(8px)}
+  #detail .uw-step.current .dot{border-color:var(--blue);transform:scale(1.15)}
+  #detail .uw-step.current .dot::after{background:var(--blue);transform:scale(1)}
+  /* expanded content rises in, tags stagger after it */
+  #detail .uw-step-body>div>*{opacity:0;transform:translateY(10px);
+    transition:opacity .5s ease,transform .55s var(--ease)}
+  #detail .uw-step.open .uw-step-body>div>*{opacity:1;transform:none}
+  #detail .uw-step.open .uw-step-body>div>*:nth-child(2){transition-delay:.08s}
+  #detail .uw-step .uw-tags span{opacity:0;transform:translateY(8px) scale(.94)}
+  #detail .uw-step.open .uw-tags span{opacity:1;transform:none;
+    transition:opacity .45s ease,transform .5s var(--ease),background .3s,color .3s,border-color .3s}
+  #detail .uw-step.open .uw-tags span:nth-child(1){transition-delay:.14s}
+  #detail .uw-step.open .uw-tags span:nth-child(2){transition-delay:.2s}
+  #detail .uw-step.open .uw-tags span:nth-child(3){transition-delay:.26s}
+  #detail .uw-step.open .uw-tags span:nth-child(4){transition-delay:.32s}
+  #detail .uw-step.open .uw-tags span:hover{transform:translateY(-3px);transition-delay:0ms}
+  #detail .uw-hint{min-height:1.5em;font-variant-numeric:tabular-nums}
+  #detail .uw-hint b{color:var(--blue);font-weight:600}
+  @media (prefers-reduced-motion:reduce){
+    #detail .uw-fill-head::after{animation:none}
+    #detail .uw-step-body>div>*,#detail .uw-step .uw-tags span{opacity:1;transform:none}
+    #detail .uw-step.current h4,#detail .uw-step:hover h4{transform:none}
+    #detail .uw-step.current .dot,#detail .uw-step:hover .dot{transform:none}
+  }
+  @media print{
+    #detail .uw-fill-head{display:none!important}
+    #detail .uw-step-body>div>*,#detail .uw-step .uw-tags span{opacity:1!important;transform:none!important}
+  }
 
   /* vehicle-type selector (Retail Auto Finance panel) */
   .veh-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
@@ -1142,7 +1189,7 @@
           <b>₹50 <em>lakh</em></b>
           <span>Maximum limit I have approved — always sized to verified income and real repayment capacity, not the amount requested.</span>
         </div>
-        <p class="uw-hint">Tap or hover each step to walk through the decision ↓</p>
+        <p class="uw-hint"><b>Step 1 of 4</b> · Tap a step to open it — scrolling moves the line too ↓</p>
       </div>
       <ol class="uw-steps" id="uwSteps">
         <li class="uw-step open" style="--d:0ms">
@@ -1209,7 +1256,7 @@
           <h4 id="vehTitle">New Toyota cars — <em>all models</em></h4>
           <p id="vehText">Brand-new Toyota cars across the model range. The loan is appraised against the on-road value of the car and, above all, the borrower’s verified income and repayment capacity — so the EMI stays comfortable for the full tenure.</p>
         </div>
-        <p class="uw-hint">Tap a vehicle type, then tap or hover each process step ↓</p>
+        <p class="uw-hint"><b>Step 1 of 4</b> · Tap a vehicle type, then tap a step — scrolling moves the line too ↓</p>
       </div>
       <ol class="uw-steps" id="afSteps">
         <li class="uw-step open" style="--d:0ms">
@@ -1507,39 +1554,197 @@
   });
   if(io) io.observe(big); else big.classList.add("in");
 
-  /* ---------- Work-area steps (detail-view panels): tap / hover / keyboard ---------- */
+  /* ---------- Work-area steps (detail-view panels only) ----------
+     Scroll-driven timeline: the blue line fills/empties in
+     exact proportion to how far the reading line (42% down the
+     viewport) has travelled through the steps, either scroll
+     direction; dots light as it passes, current step marked.
+     Fill is damped per frame (frame-rate independent) so it
+     glides. Clicking a step expands it and glides the view so
+     it lands on the reading line — line fills precisely to it;
+     the glide re-aims each frame as expand/collapse shifts
+     layout, settling with no jump. User wheel/touch cancels
+     the glide. Scrolling alone never expands a step (that
+     would shift layout under the reader). */
+  var detailScroller = document.getElementById("detail");
+  var panelCleanup = null;
   function bindSteps(scope){
-  scope.querySelectorAll(".uw-steps").forEach(function(stepsEl){
-    var items = Array.prototype.slice.call(stepsEl.querySelectorAll(".uw-step"));
-    var heads = items.map(function(s){ return s.querySelector(".uw-step-head"); });
-    function activate(idx){
-      items.forEach(function(step, i){
-        var on = i === idx;
-        step.classList.toggle("open", on);
-        heads[i].setAttribute("aria-expanded", on ? "true" : "false");
-      });
-      /* progress line fills up to the active step's dot */
-      stepsEl.style.setProperty("--fill", items.length > 1 ? (idx / (items.length - 1)) : 1);
-    }
-    heads.forEach(function(head, i){
-      head.addEventListener("click", function(){
-        /* tapping the open step closes it; tapping another opens that one */
-        if(items[i].classList.contains("open")){
-          items[i].classList.remove("open");
-          head.setAttribute("aria-expanded", "false");
-        } else {
-          activate(i);
-        }
-      });
-      if(finePointer){
-        head.addEventListener("mouseenter", function(){ activate(i); });
+    if(panelCleanup){ panelCleanup(); panelCleanup = null; }
+    var cleanups = [];
+    scope.querySelectorAll(".uw-steps").forEach(function(stepsEl){
+      var items = Array.prototype.slice.call(stepsEl.querySelectorAll(".uw-step"));
+      var heads = items.map(function(s){ return s.querySelector(".uw-step-head"); });
+      var panel = stepsEl.closest ? stepsEl.closest(".uw-panel") : null;
+      var hint = panel ? panel.querySelector(".uw-hint") : null;
+      var head = document.createElement("span");
+      head.className = "uw-fill-head";
+      head.setAttribute("aria-hidden", "true");
+      stepsEl.appendChild(head);
+
+      var openIdx = 0, currentIdx = -1;
+      var targetFill = 0, shownFill = 0, fillRaf = null, lastTs = 0;
+      var glideRaf = null, glideToken = 0;
+
+      function anchorY(){
+        return detailScroller.clientHeight * 0.42;
       }
-      head.addEventListener("focus", function(){
-        if(finePointer) activate(i);
+      function measure(){
+        var sr = stepsEl.getBoundingClientRect();
+        var dr = detailScroller.getBoundingClientRect();
+        var trackTop = sr.top - dr.top + 14;
+        var trackH = Math.max(1, sr.height - 28);
+        targetFill = Math.max(0, Math.min(1, (anchorY() - trackTop) / trackH));
+        /* current = last step whose dot has reached the line */
+        var cur = 0;
+        items.forEach(function(step, i){
+          var dot = step.querySelector(".dot");
+          var r = (dot || step).getBoundingClientRect();
+          var passed = (r.top - dr.top + r.height / 2) <= anchorY() + 2;
+          step.classList.toggle("in", passed);
+          if(passed) cur = i;
+        });
+        if(cur !== currentIdx){
+          currentIdx = cur;
+          items.forEach(function(step, i){
+            step.classList.toggle("current", i === cur);
+            if(i === cur) heads[i].setAttribute("aria-current", "step");
+            else heads[i].removeAttribute("aria-current");
+          });
+          if(hint){
+            hint.innerHTML = "<b>Step " + (cur + 1) + " of " + items.length + "</b> · " +
+              (panel && panel.classList.contains("af-panel")
+                ? "Tap a vehicle type, then tap a step — scrolling moves the line too ↓"
+                : "Tap a step to open it — scrolling moves the line too ↓");
+          }
+        }
+        kickFill();
+      }
+      function kickFill(){
+        if(fillRaf === null && !reduced){
+          lastTs = 0;
+          fillRaf = requestAnimationFrame(fillFrame);
+        } else if(reduced){
+          shownFill = targetFill;
+          stepsEl.style.setProperty("--fill", shownFill.toFixed(4));
+        }
+      }
+      function fillFrame(ts){
+        fillRaf = null;
+        var dt = lastTs ? Math.min(50, ts - lastTs) / 1000 : 0.016;
+        lastTs = ts;
+        /* exponential damping: same glide at 60Hz and 120Hz */
+        shownFill += (targetFill - shownFill) * (1 - Math.exp(-dt * 10));
+        if(Math.abs(targetFill - shownFill) < 0.0006) shownFill = targetFill;
+        stepsEl.style.setProperty("--fill", shownFill.toFixed(4));
+        if(shownFill !== targetFill) fillRaf = requestAnimationFrame(fillFrame);
+      }
+      var scrollTick = false;
+      function onDetailScroll(){
+        if(!scrollTick){
+          scrollTick = true;
+          requestAnimationFrame(function(){ scrollTick = false; measure(); });
+        }
+      }
+      detailScroller.addEventListener("scroll", onDetailScroll, {passive:true});
+      window.addEventListener("resize", onDetailScroll);
+      var ro = null;
+      if("ResizeObserver" in window){
+        ro = new ResizeObserver(onDetailScroll);
+        ro.observe(stepsEl);
+        if(panel) ro.observe(panel);
+      }
+      cleanups.push(function(){
+        detailScroller.removeEventListener("scroll", onDetailScroll);
+        window.removeEventListener("resize", onDetailScroll);
+        if(ro) ro.disconnect();
+        if(fillRaf !== null) cancelAnimationFrame(fillRaf);
+        cancelGlide();
       });
+
+      function setOpen(idx){
+        openIdx = idx;
+        items.forEach(function(step, i){
+          var on = i === idx;
+          step.classList.toggle("open", on);
+          heads[i].setAttribute("aria-expanded", on ? "true" : "false");
+        });
+      }
+      function desiredScroll(idx){
+        var r = items[idx].getBoundingClientRect();
+        var dr = detailScroller.getBoundingClientRect();
+        var dot = items[idx].querySelector(".dot");
+        var dotOff = dot ? (dot.getBoundingClientRect().top - r.top + 12) : 17;
+        var max = detailScroller.scrollHeight - detailScroller.clientHeight;
+        return Math.max(0, Math.min(max,
+          detailScroller.scrollTop + (r.top - dr.top) + dotOff - anchorY()));
+      }
+      function cancelGlide(){
+        glideToken++;
+        if(glideRaf !== null){ cancelAnimationFrame(glideRaf); glideRaf = null; }
+      }
+      function glideTo(idx){
+        cancelGlide();
+        if(reduced){
+          requestAnimationFrame(function(){
+            detailScroller.scrollTop = desiredScroll(idx);
+            measure();
+          });
+          return;
+        }
+        var token = glideToken;
+        var startTop = detailScroller.scrollTop;
+        var startTs = null, DUR = 780;
+        function frame(ts){
+          if(token !== glideToken) return;
+          if(!startTs) startTs = ts;
+          var t = Math.min(1, (ts - startTs) / DUR);
+          var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          /* re-aim each frame: layout is still shifting as the
+             previous step collapses and this one expands */
+          detailScroller.scrollTop = startTop + (desiredScroll(idx) - startTop) * e;
+          if(t < 1) glideRaf = requestAnimationFrame(frame);
+          else { glideRaf = null; measure(); }
+        }
+        glideRaf = requestAnimationFrame(frame);
+      }
+      ["wheel", "touchmove"].forEach(function(ev){
+        detailScroller.addEventListener(ev, cancelGlide, {passive:true});
+        cleanups.push(function(){ detailScroller.removeEventListener(ev, cancelGlide); });
+      });
+
+      heads.forEach(function(headEl, i){
+        headEl.addEventListener("click", function(){
+          if(openIdx === i){
+            /* tapping the open step closes it, staying in place */
+            setOpen(-1);
+            measure();
+          } else {
+            setOpen(i);
+            glideTo(i);
+          }
+        });
+        headEl.addEventListener("keydown", function(e){
+          var j = null;
+          if(e.key === "ArrowDown") j = Math.min(items.length - 1, i + 1);
+          else if(e.key === "ArrowUp") j = Math.max(0, i - 1);
+          else if(e.key === "Home") j = 0;
+          else if(e.key === "End") j = items.length - 1;
+          if(j !== null){
+            e.preventDefault();
+            heads[j].focus();
+            if(openIdx !== j){ setOpen(j); glideTo(j); }
+          }
+        });
+      });
+
+      setOpen(0);
+      stepsEl.style.setProperty("--fill", "0");
+      requestAnimationFrame(measure);
     });
-    activate(0);
-  });
+    panelCleanup = function(){
+      cleanups.forEach(function(fn){ fn(); });
+      cleanups = [];
+    };
   }
 
   /* ---------- Vehicle-type selector (Retail Auto Finance detail) ---------- */
@@ -1598,27 +1803,39 @@
   var viewCircle = document.getElementById("viewcircle");
   var px=0, py=0, tx=0, ty=0, vx=0, vy=0, previewOn=false;
   if(finePointer){
-    document.addEventListener("mousemove", function(e){ tx=e.clientX; ty=e.clientY; });
-    (function follow(){
+    /* follow loop runs only while the preview is up or still
+       settling — no idle animation frames burning battery */
+    var followRaf = null;
+    function follow(){
+      followRaf = null;
+      px += (tx-px)*0.11; py += (ty-py)*0.11;
+      vx += (tx-vx)*0.16; vy += (ty-vy)*0.16;
+      preview.style.left = px+"px"; preview.style.top = py+"px";
+      preview.style.transform = "translate(-50%,-50%) scale(" + (previewOn?1:0.6) + ")";
+      viewCircle.style.left = vx+"px"; viewCircle.style.top = vy+"px";
       if(previewOn || Math.abs(tx-px) > 0.5 || Math.abs(ty-py) > 0.5){
-        px += (tx-px)*0.11; py += (ty-py)*0.11;
-        vx += (tx-vx)*0.16; vy += (ty-vy)*0.16;
-        preview.style.left = px+"px"; preview.style.top = py+"px";
-        preview.style.transform = "translate(-50%,-50%) scale(" + (previewOn?1:0.6) + ")";
-        viewCircle.style.left = vx+"px"; viewCircle.style.top = vy+"px";
+        followRaf = requestAnimationFrame(follow);
       }
-      requestAnimationFrame(follow);
-    })();
+    }
+    function kickFollow(){
+      if(followRaf === null) followRaf = requestAnimationFrame(follow);
+    }
+    document.addEventListener("mousemove", function(e){
+      tx=e.clientX; ty=e.clientY;
+      if(previewOn) kickFollow();
+    });
     plist.querySelectorAll("[data-project]").forEach(function(btn){
       btn.addEventListener("mouseenter", function(){
         var p = PROJECTS.filter(function(x){ return x.id===btn.getAttribute("data-project"); })[0];
         preview.innerHTML = mockHTML(p);
         previewOn = true;
         preview.classList.add("on"); viewCircle.classList.add("on");
+        kickFollow();
       });
       btn.addEventListener("mouseleave", function(){
         previewOn = false;
         preview.classList.remove("on"); viewCircle.classList.remove("on");
+        kickFollow();
       });
     });
   }
@@ -1741,6 +1958,7 @@
 
   function openDetail(html, countText){
     stopDemo();
+    if(panelCleanup){ panelCleanup(); panelCleanup = null; }
     detailBody.innerHTML = html;
     var slot = detailBody.querySelector("[data-panel-template]");
     if(slot){
@@ -1768,6 +1986,7 @@
   }
   function closeDetail(){
     stopDemo();
+    if(panelCleanup){ panelCleanup(); panelCleanup = null; }
     detail.classList.remove("open");
     detailOpen = false;
     document.body.classList.remove("locked");
