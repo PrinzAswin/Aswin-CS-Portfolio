@@ -753,21 +753,8 @@
   }
 
 
-  /* ============ WHOLE WORK-AREAS INTERACTIVITY ============ */
-  .offer{cursor:pointer;border-radius:18px;padding-left:14px;padding-right:14px;margin:0 -14px;
-    transition:background .4s,transform .5s var(--ease)}
-  .offer:hover,.offer.open{background:var(--card);transform:translateY(-4px)}
-  .offer-more{display:grid;grid-template-rows:0fr;opacity:0;
-    transition:grid-template-rows .6s var(--ease),opacity .45s ease}
-  .offer-more>div{overflow:hidden;min-height:0}
-  .offer.open .offer-more{grid-template-rows:1fr;opacity:1}
-  .offer-more p{margin-top:14px}
-  .offer-explore{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:600;color:var(--blue)}
-  .offer-explore i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;
-    border-radius:50%;border:1px solid var(--blue);transition:transform .45s var(--ease),background .3s,color .3s}
-  .offer:hover .offer-explore i,.offer.open .offer-explore i{background:var(--blue);color:#fff;transform:translateY(3px)}
-  .offer .tap-hint{margin-top:14px;font-size:.85rem;color:var(--muted)}
-  .offer.open .tap-hint{opacity:0}
+  /* ============ DETAIL-VIEW PANEL INTERACTIVITY ============ */
+  #detail .uw-panel{max-width:none;margin-bottom:clamp(32px,4.5vw,52px)}
 
   /* vehicle-type selector (Retail Auto Finance panel) */
   .veh-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
@@ -812,8 +799,7 @@
     #preloader,#burger,#sidenav,#preview,#viewcircle,.marquee,#progress,.theme-toggle,.skill-ticker{display:none!important}
     .reveal,.skill-chips span{opacity:1!important;transform:none!important}
     .uw-step-body{grid-template-rows:1fr!important;opacity:1!important}
-    .uw-step-head .chev,.uw-hint,.offer .tap-hint{display:none!important}
-    .offer-more{grid-template-rows:1fr!important;opacity:1!important}
+    .uw-step-head .chev,.uw-hint{display:none!important}
     .hero{min-height:auto}.portrait{position:static;transform:none;height:420px;margin:0 auto}
     /* print only the suit matching the current theme */
     html[data-theme="dark"] .portrait-light{display:none}
@@ -948,11 +934,6 @@
         </svg>
         <h3>Credit Underwriting</h3>
         <p>Assessing credit-card and retail loan applications end to end — borrower profile, bureau history, verified income, existing obligations and FOIR, judged on evidence against credit policy. Limits sized to what the applicant can truly sustain, with approvals of up to ₹50 lakh at the maximum.</p>
-        <div class="offer-more"><div>
-          <p>From the first bureau check to the final limit, every step below is one I work through on each file — tap through the decision, step by step.</p>
-          <a class="offer-explore" href="#uwPanel">Walk through my underwriting <i aria-hidden="true">↓</i></a>
-        </div></div>
-        <p class="tap-hint">Tap to explore +</p>
       </article>
       <article class="offer reveal">
         <p class="num">02</p>
@@ -961,11 +942,6 @@
         </svg>
         <h3>Employment &amp; Income Verification</h3>
         <p>Verifying where an applicant works and what they truly earn — GMI/NMI calculation and bank-statement analysis that stands up to audit.</p>
-        <div class="offer-more"><div>
-          <p>Salary credits, existing obligations and repayment behaviour are read together, so the income behind a decision is real, sustainable and audit-ready.</p>
-          <a class="offer-explore" href="#work/verification">Open verification in detail <i aria-hidden="true">↗</i></a>
-        </div></div>
-        <p class="tap-hint">Tap to explore +</p>
       </article>
       <article class="offer reveal">
         <p class="num">03</p>
@@ -974,138 +950,9 @@
         </svg>
         <h3>Data &amp; MIS Reporting</h3>
         <p>MIS and TAT reporting with Advanced Excel, Pivot Tables, Power Query and VBA — plus SQL, Tableau and Power BI for clear credit insight.</p>
-        <div class="offer-more"><div>
-          <p>Daily MIS and turnaround-time tracking keep every file visible — where it stands, how long it has waited, and what needs attention first.</p>
-          <a class="offer-explore" href="#work/mis-reporting">Open reporting in detail <i aria-hidden="true">↗</i></a>
-        </div></div>
-        <p class="tap-hint">Tap to explore +</p>
       </article>
     </div>
 
-    <!-- First work area, in detail: how a credit-card file is underwritten -->
-    <div class="uw-panel reveal" id="uwPanel">
-      <div class="uw-intro">
-        <p class="cap">Credit underwriting, in detail</p>
-        <h3>How I underwrite<br>a <em>credit card</em></h3>
-        <p>Every application is read as a whole — who the applicant is, where they work, what they truly earn, what they already owe, and how they have handled credit before — before any limit is set.</p>
-        <div class="uw-limit">
-          <b>₹50 <em>lakh</em></b>
-          <span>Maximum limit I have approved — always sized to verified income and real repayment capacity, not the amount requested.</span>
-        </div>
-        <p class="uw-hint">Tap or hover each step to walk through the decision ↓</p>
-      </div>
-      <ol class="uw-steps" id="uwSteps">
-        <li class="uw-step reveal open" style="--d:0ms">
-          <span class="dot" aria-hidden="true"></span>
-          <button class="uw-step-head" type="button" aria-expanded="true" aria-controls="uwBody1">
-            <span class="titles"><span class="no">STEP 01</span><h4>Bureau check</h4></span>
-            <span class="chev" aria-hidden="true">+</span>
-          </button>
-          <div class="uw-step-body" id="uwBody1"><div>
-            <p>The bureau record shows how the applicant has handled credit so far — repayment history and past conduct, existing credit exposure, how much of their available credit they are using, and recent enquiries. I read these together as one picture of credit behaviour, never by a single number alone.</p>
-            <div class="uw-tags"><span>Repayment history</span><span>Existing exposure</span><span>Credit utilisation</span><span>Recent enquiries</span></div>
-          </div></div>
-        </li>
-        <li class="uw-step reveal" style="--d:120ms">
-          <span class="dot" aria-hidden="true"></span>
-          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="uwBody2">
-            <span class="titles"><span class="no">STEP 02</span><h4>Employment &amp; income verified</h4></span>
-            <span class="chev" aria-hidden="true">+</span>
-          </button>
-          <div class="uw-step-body" id="uwBody2"><div>
-            <p>Where the applicant works and what they truly earn is verified from evidence, then worked into GMI/NMI. Bank statements are read alongside to confirm salary credits and spot inconsistencies before the income is trusted for a decision.</p>
-            <div class="uw-tags"><span>Employment verification</span><span>Income evidence</span><span>GMI / NMI</span><span>Bank-statement analysis</span></div>
-          </div></div>
-        </li>
-        <li class="uw-step reveal" style="--d:240ms">
-          <span class="dot" aria-hidden="true"></span>
-          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="uwBody3">
-            <span class="titles"><span class="no">STEP 03</span><h4>Obligations &amp; repayment capacity</h4></span>
-            <span class="chev" aria-hidden="true">+</span>
-          </button>
-          <div class="uw-step-body" id="uwBody3"><div>
-            <p>Existing liabilities are set against the verified income and FOIR is assessed, so total obligations stay within what the applicant can comfortably carry month after month — repayment behaviour on current commitments included.</p>
-            <div class="uw-tags"><span>Existing liabilities</span><span>FOIR assessment</span><span>Repayment capacity</span></div>
-          </div></div>
-        </li>
-        <li class="uw-step reveal" style="--d:360ms">
-          <span class="dot" aria-hidden="true"></span>
-          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="uwBody4">
-            <span class="titles"><span class="no">STEP 04</span><h4>Policy decision &amp; limit sizing</h4></span>
-            <span class="chev" aria-hidden="true">+</span>
-          </button>
-          <div class="uw-step-body" id="uwBody4"><div>
-            <p>The file is decided against credit policy, and the limit is sized to what the applicant can truly sustain. Across my underwriting work — from retail auto finance to credit cards — I have approved limits of up to ₹50 lakh at the maximum, with consistent, audit-ready documentation on every file.</p>
-            <div class="uw-tags"><span>Credit policy</span><span>Risk-based decisioning</span><span>Limits up to ₹50 lakh</span><span>Audit-ready files</span></div>
-          </div></div>
-        </li>
-      </ol>
-    </div>
-    <!-- Second work area, in detail: retail auto finance at Toyota Financial Services -->
-    <div class="uw-panel af-panel reveal" id="afPanel">
-      <div class="uw-intro">
-        <p class="cap">Retail auto finance, in detail</p>
-        <h3>How I financed<br><em>Toyota</em> cars</h3>
-        <p>At Toyota Financial Services India I worked retail auto finance end to end — from preparing the credit appraisal to the final quality check before a car went home with its owner. Pick a vehicle type, then walk through my process.</p>
-        <div class="veh-tabs" id="vehTabs" role="tablist" aria-label="Vehicle types I financed">
-          <button class="veh-tab active" type="button" role="tab" aria-selected="true" data-veh="0">New Toyota cars</button>
-          <button class="veh-tab" type="button" role="tab" aria-selected="false" data-veh="1">Used cars</button>
-          <button class="veh-tab" type="button" role="tab" aria-selected="false" data-veh="2">Fleet cars</button>
-          <button class="veh-tab" type="button" role="tab" aria-selected="false" data-veh="3">Demo cars</button>
-        </div>
-        <div class="veh-detail" id="vehDetail" aria-live="polite">
-          <h4 id="vehTitle">New Toyota cars — <em>all models</em></h4>
-          <p id="vehText">Brand-new Toyota cars across the model range. The loan is appraised against the on-road value of the car and, above all, the borrower’s verified income and repayment capacity — so the EMI stays comfortable for the full tenure.</p>
-        </div>
-        <p class="uw-hint">Tap a vehicle type, then tap or hover each process step ↓</p>
-      </div>
-      <ol class="uw-steps" id="afSteps">
-        <li class="uw-step reveal open" style="--d:0ms">
-          <span class="dot" aria-hidden="true"></span>
-          <button class="uw-step-head" type="button" aria-expanded="true" aria-controls="afBody1">
-            <span class="titles"><span class="no">STEP 01</span><h4>CAM preparation</h4></span>
-            <span class="chev" aria-hidden="true">+</span>
-          </button>
-          <div class="uw-step-body" id="afBody1"><div>
-            <p>Every case began with the Credit Appraisal Memo (CAM) I prepared — borrower profile, verified income, existing obligations, bureau conduct and the vehicle details, brought together into one clear case that presents the strengths, the risks and my recommendation for the credit decision.</p>
-            <div class="uw-tags"><span>Credit Appraisal Memo</span><span>Borrower profile</span><span>Vehicle details</span><span>Recommendation</span></div>
-          </div></div>
-        </li>
-        <li class="uw-step reveal" style="--d:120ms">
-          <span class="dot" aria-hidden="true"></span>
-          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="afBody2">
-            <span class="titles"><span class="no">STEP 02</span><h4>Credit assessment</h4></span>
-            <span class="chev" aria-hidden="true">+</span>
-          </button>
-          <div class="uw-step-body" id="afBody2"><div>
-            <p>The application was assessed on evidence: bureau history and repayment behaviour, income and bank statements, existing liabilities against repayment capacity, and the loan amount against the value of the car — new, used, fleet or demo — judged against credit policy before sanction.</p>
-            <div class="uw-tags"><span>Bureau &amp; repayment history</span><span>Income &amp; bank statements</span><span>Repayment capacity</span><span>Loan vs vehicle value</span></div>
-          </div></div>
-        </li>
-        <li class="uw-step reveal" style="--d:240ms">
-          <span class="dot" aria-hidden="true"></span>
-          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="afBody3">
-            <span class="titles"><span class="no">STEP 03</span><h4>Disbursement</h4></span>
-            <span class="chev" aria-hidden="true">+</span>
-          </button>
-          <div class="uw-step-body" id="afBody3"><div>
-            <p>After sanction, I handled the post-sanction and disbursement operations — confirming every sanction condition and document was complete and correct before the loan amount was released, so delivery of the car was never held up by paperwork.</p>
-            <div class="uw-tags"><span>Post-sanction checks</span><span>Documentation</span><span>Conditions fulfilled</span><span>Loan release</span></div>
-          </div></div>
-        </li>
-        <li class="uw-step reveal" style="--d:360ms">
-          <span class="dot" aria-hidden="true"></span>
-          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="afBody4">
-            <span class="titles"><span class="no">STEP 04</span><h4>Quality checker</h4></span>
-            <span class="chev" aria-hidden="true">+</span>
-          </button>
-          <div class="uw-step-body" id="afBody4"><div>
-            <p>As quality checker, I gave files a final, independent review — accuracy of the CAM and assessment, completeness of documents, and compliance with policy — catching errors before they could become audit findings, and keeping every file clean and audit-ready.</p>
-            <div class="uw-tags"><span>Final file review</span><span>Accuracy &amp; completeness</span><span>Policy compliance</span><span>Audit-ready files</span></div>
-          </div></div>
-        </li>
-      </ol>
-    </div>
   </section>
 
   <!-- SKILLS / TOOLKIT -->
@@ -1281,6 +1128,137 @@
   </div>
   <div class="detail-body" id="detailBody"></div>
 </div>
+
+<!-- Interactive work-area panels: cloned into the matching
+     work-area detail view when it opens; never shown on the main page. -->
+<template id="uwPanelTemplate">
+    <!-- First work area, in detail: how a credit-card file is underwritten -->
+    <div class="uw-panel in">
+      <div class="uw-intro">
+        <p class="cap">Credit underwriting, in detail</p>
+        <h3>How I underwrite<br>a <em>credit card</em></h3>
+        <p>Every application is read as a whole — who the applicant is, where they work, what they truly earn, what they already owe, and how they have handled credit before — before any limit is set.</p>
+        <div class="uw-limit">
+          <b>₹50 <em>lakh</em></b>
+          <span>Maximum limit I have approved — always sized to verified income and real repayment capacity, not the amount requested.</span>
+        </div>
+        <p class="uw-hint">Tap or hover each step to walk through the decision ↓</p>
+      </div>
+      <ol class="uw-steps" id="uwSteps">
+        <li class="uw-step open" style="--d:0ms">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="true" aria-controls="uwBody1">
+            <span class="titles"><span class="no">STEP 01</span><h4>Bureau check</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="uwBody1"><div>
+            <p>The bureau record shows how the applicant has handled credit so far — repayment history and past conduct, existing credit exposure, how much of their available credit they are using, and recent enquiries. I read these together as one picture of credit behaviour, never by a single number alone.</p>
+            <div class="uw-tags"><span>Repayment history</span><span>Existing exposure</span><span>Credit utilisation</span><span>Recent enquiries</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="uwBody2">
+            <span class="titles"><span class="no">STEP 02</span><h4>Employment &amp; income verified</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="uwBody2"><div>
+            <p>Where the applicant works and what they truly earn is verified from evidence, then worked into GMI/NMI. Bank statements are read alongside to confirm salary credits and spot inconsistencies before the income is trusted for a decision.</p>
+            <div class="uw-tags"><span>Employment verification</span><span>Income evidence</span><span>GMI / NMI</span><span>Bank-statement analysis</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="uwBody3">
+            <span class="titles"><span class="no">STEP 03</span><h4>Obligations &amp; repayment capacity</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="uwBody3"><div>
+            <p>Existing liabilities are set against the verified income and FOIR is assessed, so total obligations stay within what the applicant can comfortably carry month after month — repayment behaviour on current commitments included.</p>
+            <div class="uw-tags"><span>Existing liabilities</span><span>FOIR assessment</span><span>Repayment capacity</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="uwBody4">
+            <span class="titles"><span class="no">STEP 04</span><h4>Policy decision &amp; limit sizing</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="uwBody4"><div>
+            <p>The file is decided against credit policy, and the limit is sized to what the applicant can truly sustain. Across my underwriting work — from retail auto finance to credit cards — I have approved limits of up to ₹50 lakh at the maximum, with consistent, audit-ready documentation on every file.</p>
+            <div class="uw-tags"><span>Credit policy</span><span>Risk-based decisioning</span><span>Limits up to ₹50 lakh</span><span>Audit-ready files</span></div>
+          </div></div>
+        </li>
+      </ol>
+    </div>
+</template>
+<template id="afPanelTemplate">
+    <!-- Second work area, in detail: retail auto finance at Toyota Financial Services -->
+    <div class="uw-panel af-panel in">
+      <div class="uw-intro">
+        <p class="cap">Retail auto finance, in detail</p>
+        <h3>How I financed<br><em>Toyota</em> cars</h3>
+        <p>At Toyota Financial Services India I worked retail auto finance end to end — from preparing the credit appraisal to the final quality check before a car went home with its owner. Pick a vehicle type, then walk through my process.</p>
+        <div class="veh-tabs" id="vehTabs" role="tablist" aria-label="Vehicle types I financed">
+          <button class="veh-tab active" type="button" role="tab" aria-selected="true" data-veh="0">New Toyota cars</button>
+          <button class="veh-tab" type="button" role="tab" aria-selected="false" data-veh="1">Used cars</button>
+          <button class="veh-tab" type="button" role="tab" aria-selected="false" data-veh="2">Fleet cars</button>
+          <button class="veh-tab" type="button" role="tab" aria-selected="false" data-veh="3">Demo cars</button>
+        </div>
+        <div class="veh-detail" id="vehDetail" aria-live="polite">
+          <h4 id="vehTitle">New Toyota cars — <em>all models</em></h4>
+          <p id="vehText">Brand-new Toyota cars across the model range. The loan is appraised against the on-road value of the car and, above all, the borrower’s verified income and repayment capacity — so the EMI stays comfortable for the full tenure.</p>
+        </div>
+        <p class="uw-hint">Tap a vehicle type, then tap or hover each process step ↓</p>
+      </div>
+      <ol class="uw-steps" id="afSteps">
+        <li class="uw-step open" style="--d:0ms">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="true" aria-controls="afBody1">
+            <span class="titles"><span class="no">STEP 01</span><h4>CAM preparation</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="afBody1"><div>
+            <p>Every case began with the Credit Appraisal Memo (CAM) I prepared — borrower profile, verified income, existing obligations, bureau conduct and the vehicle details, brought together into one clear case that presents the strengths, the risks and my recommendation for the credit decision.</p>
+            <div class="uw-tags"><span>Credit Appraisal Memo</span><span>Borrower profile</span><span>Vehicle details</span><span>Recommendation</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="afBody2">
+            <span class="titles"><span class="no">STEP 02</span><h4>Credit assessment</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="afBody2"><div>
+            <p>The application was assessed on evidence: bureau history and repayment behaviour, income and bank statements, existing liabilities against repayment capacity, and the loan amount against the value of the car — new, used, fleet or demo — judged against credit policy before sanction.</p>
+            <div class="uw-tags"><span>Bureau &amp; repayment history</span><span>Income &amp; bank statements</span><span>Repayment capacity</span><span>Loan vs vehicle value</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="afBody3">
+            <span class="titles"><span class="no">STEP 03</span><h4>Disbursement</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="afBody3"><div>
+            <p>After sanction, I handled the post-sanction and disbursement operations — confirming every sanction condition and document was complete and correct before the loan amount was released, so delivery of the car was never held up by paperwork.</p>
+            <div class="uw-tags"><span>Post-sanction checks</span><span>Documentation</span><span>Conditions fulfilled</span><span>Loan release</span></div>
+          </div></div>
+        </li>
+        <li class="uw-step">
+          <span class="dot" aria-hidden="true"></span>
+          <button class="uw-step-head" type="button" aria-expanded="false" aria-controls="afBody4">
+            <span class="titles"><span class="no">STEP 04</span><h4>Quality checker</h4></span>
+            <span class="chev" aria-hidden="true">+</span>
+          </button>
+          <div class="uw-step-body" id="afBody4"><div>
+            <p>As quality checker, I gave files a final, independent review — accuracy of the CAM and assessment, completeness of documents, and compliance with policy — catching errors before they could become audit findings, and keeping every file clean and audit-ready.</p>
+            <div class="uw-tags"><span>Final file review</span><span>Accuracy &amp; completeness</span><span>Policy compliance</span><span>Audit-ready files</span></div>
+          </div></div>
+        </li>
+      </ol>
+    </div>
+</template>
 
 <script>
 (function(){
@@ -1529,8 +1507,9 @@
   });
   if(io) io.observe(big); else big.classList.add("in");
 
-  /* ---------- Work-area steps (every panel): tap / hover / keyboard ---------- */
-  document.querySelectorAll(".uw-steps").forEach(function(stepsEl){
+  /* ---------- Work-area steps (detail-view panels): tap / hover / keyboard ---------- */
+  function bindSteps(scope){
+  scope.querySelectorAll(".uw-steps").forEach(function(stepsEl){
     var items = Array.prototype.slice.call(stepsEl.querySelectorAll(".uw-step"));
     var heads = items.map(function(s){ return s.querySelector(".uw-step-head"); });
     function activate(idx){
@@ -1561,8 +1540,9 @@
     });
     activate(0);
   });
+  }
 
-  /* ---------- Vehicle-type selector (Retail Auto Finance) ---------- */
+  /* ---------- Vehicle-type selector (Retail Auto Finance detail) ---------- */
   var VEHICLES = [
     { title:'New Toyota cars — <em>all models</em>',
       text:"Brand-new Toyota cars across the model range. The loan is appraised against the on-road value of the car and, above all, the borrower\u2019s verified income and repayment capacity — so the EMI stays comfortable for the full tenure." },
@@ -1573,11 +1553,12 @@
     { title:'Demo cars — <em>dealer demos</em>',
       text:"Dealer demo cars — nearly new, lightly driven. The appraisal balances the car\u2019s demo status and value against the borrower\u2019s verified income and obligations, with the same CAM, assessment and quality-check discipline as every file." }
   ];
-  var vehTabs = document.getElementById("vehTabs");
+  function bindVehicles(scope){
+  var vehTabs = scope.querySelector("#vehTabs");
   if(vehTabs){
-    var vehDetail = document.getElementById("vehDetail");
-    var vehTitle = document.getElementById("vehTitle");
-    var vehText = document.getElementById("vehText");
+    var vehDetail = scope.querySelector("#vehDetail");
+    var vehTitle = scope.querySelector("#vehTitle");
+    var vehText = scope.querySelector("#vehText");
     var vehBtns = Array.prototype.slice.call(vehTabs.querySelectorAll(".veh-tab"));
     function selectVehicle(idx){
       vehBtns.forEach(function(b, i){
@@ -1596,20 +1577,7 @@
       btn.addEventListener("focus", function(){ if(finePointer) selectVehicle(i); });
     });
   }
-
-  /* ---------- Offer cards: tap / hover to expand ---------- */
-  document.querySelectorAll(".offer").forEach(function(card){
-    card.addEventListener("click", function(e){
-      if(e.target.closest("a")) return;
-      var wasOpen = card.classList.contains("open");
-      document.querySelectorAll(".offer.open").forEach(function(o){ o.classList.remove("open"); });
-      if(!wasOpen) card.classList.add("open");
-    });
-    if(finePointer){
-      card.addEventListener("mouseenter", function(){ card.classList.add("open"); });
-      card.addEventListener("mouseleave", function(){ card.classList.remove("open"); });
-    }
-  });
+  }
 
   /* ---------- Timeline cards: tap to pin ---------- */
   document.querySelectorAll(".tl-card").forEach(function(card){
@@ -1709,6 +1677,8 @@
       '<div><p class="cap">Focus</p><p>'+p.cat+'</p></div>'+
     '</div>'+
     '<p class="detail-desc">'+p.desc+'</p>'+
+    (p.id === "card-underwriting" ? '<div data-panel-template="uwPanelTemplate"></div>' :
+     p.id === "auto-finance" ? '<div data-panel-template="afPanelTemplate"></div>' : '')+
     '<div class="player" id="player">'+
       '<div class="chrome"><i></i><i></i><i></i><span class="url">'+p.name.toLowerCase().replace(/\s+/g,"")+' — animated demo</span></div>'+
       '<div class="stage">'+mockHTML(p)+
@@ -1772,6 +1742,13 @@
   function openDetail(html, countText){
     stopDemo();
     detailBody.innerHTML = html;
+    var slot = detailBody.querySelector("[data-panel-template]");
+    if(slot){
+      var tpl = document.getElementById(slot.getAttribute("data-panel-template"));
+      if(tpl && tpl.content) slot.replaceWith(tpl.content.cloneNode(true));
+      bindSteps(detailBody);
+      bindVehicles(detailBody);
+    }
     detailCount.textContent = countText || "";
     document.getElementById("backBtn").textContent =
       (countText && countText.indexOf("/") > -1) ? "← All work areas" : "← Back";
