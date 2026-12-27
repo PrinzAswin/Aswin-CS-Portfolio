@@ -531,12 +531,22 @@
   .cap-line.in::after{transform:scaleX(1)}
 
   /* about stats + resume row */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,4vw,56px);
-    max-width:1500px;margin:clamp(32px,4.5vw,52px) auto 0}
-  .stat{border-top:1px solid var(--line);padding-top:18px}
-  .stat b{display:block;font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:600;letter-spacing:-.03em;line-height:1}
-  .stat b em{font-style:normal;color:var(--blue)}
-  .stat span{display:block;margin-top:8px;color:var(--muted);font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(22px,4vw,56px);
+    max-width:1500px;margin:clamp(36px,4.5vw,56px) auto 0}
+  .stat{border-top:1px solid var(--line);padding-top:22px}
+  /* Big, bold numerals. The count-up span inside <b> must stay
+     inline at the numeral size — only the label below (> span)
+     gets the small muted styling. */
+  .stat b{display:block;font-size:clamp(2.4rem,5vw,3.9rem);font-weight:700;
+    letter-spacing:-.04em;line-height:.95;font-variant-numeric:tabular-nums}
+  .stat b span{display:inline}
+  /* The "+" as a small raised mark, aligned to the top of the
+     numeral — cleaner than a full-size plus on the baseline. */
+  .stat b em{display:inline-block;font-style:normal;color:var(--blue);
+    font-size:.42em;font-weight:600;letter-spacing:0;line-height:1;
+    vertical-align:top;transform:translateY(.22em);margin-left:.1em}
+  .stat>span{display:block;margin-top:14px;color:var(--soft);
+    font-size:1rem;font-weight:500;line-height:1.5;max-width:26ch}
   .about-btn-row{align-items:center;gap:26px;flex-wrap:wrap;justify-content:space-between;padding-right:0}
   .resume-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
   .resume-actions .pill-btn{padding:19px 36px}
