@@ -35,7 +35,9 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  html,body{overflow-x:hidden}
+  /* clip (not hidden) so no scroll container is created — hidden on
+     html/body can make phone scrolling stutter and breaks sticky */
+  html,body{overflow-x:hidden;overflow-x:clip}
   body{font-family:"Poppins",system-ui,-apple-system,sans-serif;color:var(--ink);
     background:var(--white);-webkit-font-smoothing:antialiased;line-height:1.5;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -63,7 +65,13 @@
   #preloader .tamil{font-family:"Noto Sans Tamil","Inter",sans-serif}
 
   /* ============ HERO ============ */
-  .hero{position:relative;color:#1c1d20;
+  /* isolation + z-index:0 gives the hero its own stacking context, so
+     everything inside it (marquee z4, located pill z5, nav z6) slides
+     UNDER the About section (z3) as you scroll. Without it those
+     z-indexes competed with About directly and the marquee/nav
+     painted on top of the section scrolling over the hero — the
+     scroll bug. */
+  .hero{position:relative;z-index:0;isolation:isolate;color:#1c1d20;
     background:radial-gradient(120% 95% at 50% 36%,#c6c7cb 0%,#bfc0c5 55%,#b7b8bd 100%);min-height:100svh;
     overflow:hidden;display:flex;flex-direction:column}
   .topnav{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:center;
@@ -107,8 +115,9 @@
 
   .marquee{position:absolute;left:0;right:0;bottom:1.5vh;z-index:4;overflow:hidden;
     white-space:nowrap;pointer-events:none}
-  .marquee-track{display:inline-flex;will-change:transform}
-  .marquee span{font-size:clamp(5.2rem,13.5vw,12.5rem);font-weight:500;letter-spacing:-.035em;
+  .marquee-track{display:flex;width:max-content;will-change:transform;
+    transform:translate3d(0,0,0);backface-visibility:hidden}
+  .marquee span{flex:none;font-size:clamp(5.2rem,13.5vw,12.5rem);font-weight:500;letter-spacing:-.035em;
     line-height:1.08;padding-right:.35em}
 
   /* floating burger (appears after hero) */
@@ -1121,27 +1130,83 @@
     a.addEventListener("click", function(){ setNav(false); });
   });
 
-  /* ---------- Marquee (scroll-aware direction) ---------- */
+  /* ---------- Marquee (scroll-aware direction, smoothed) ----------
+     Fixes for the scroll bug:
+     - velocity eases through zero when scroll direction flips,
+       instead of snapping to full speed the other way (the jerk);
+     - direction only flips after 28px of travel one way, so
+       momentum/overscroll jitter can't make it flicker back-forth;
+     - speed is px/second via frame delta, so 90/120Hz phones run
+       at the same speed as 60Hz instead of 1.5-2x faster;
+     - the copy width is measured once (resize/font-load only),
+       not read via scrollWidth every frame, which forced layout
+       work on every animation frame while scrolling;
+     - enough copies are cloned to always cover viewport + one
+       copy, so no empty gap can appear at the right edge on
+       very wide screens; wrap is by exactly one copy width. */
   var track = document.getElementById("marqueeTrack");
-  var mx = 0, mdir = -1, lastScroll = window.scrollY;
-  var heroVisible = true;
-  if("IntersectionObserver" in window){
-    new IntersectionObserver(function(en){ heroVisible = en[0].isIntersecting; })
-      .observe(document.querySelector(".hero"));
-  }
-  function marqueeLoop(){
-    var half = track.scrollWidth / 2;
-    if(half > 0 && !reduced && heroVisible && !document.hidden){
-      mx += mdir * 1.6;
-      if(mx <= -half) mx += half;
-      if(mx > 0) mx -= half;
-      track.style.transform = "translateX(" + mx + "px)";
+  var M_SPEED = 96; /* px/s — same pace as the old 1.6px/frame @60Hz */
+  var mx = 0, mdir = -1, mVel = -M_SPEED, mUnit = 0;
+  var lastScroll = Math.max(0, window.scrollY), scrollAcc = 0;
+  var heroVisible = true, mRaf = null, mLastTs = 0;
+  function measureMarquee(){
+    if(!track.firstElementChild) return;
+    var unit = track.firstElementChild.getBoundingClientRect().width;
+    if(!(unit > 0)) return;
+    while(track.children.length < 8 &&
+          track.children.length * unit < window.innerWidth + unit){
+      track.appendChild(track.firstElementChild.cloneNode(true));
     }
-    requestAnimationFrame(marqueeLoop);
+    if(mUnit > 0 && unit !== mUnit){
+      /* keep the same phase across resize / font swap: no jump */
+      mx = -(((-mx) % mUnit) / mUnit) * unit;
+    }
+    mUnit = unit;
   }
+  function marqueeFrame(ts){
+    mRaf = null;
+    if(reduced || !heroVisible || document.hidden) return;
+    var dt = mLastTs ? Math.min(50, ts - mLastTs) / 1000 : 0;
+    mLastTs = ts;
+    if(mUnit > 0 && dt > 0 && !detailOpen){
+      /* frame-rate-independent ease toward the target velocity */
+      mVel += (mdir * M_SPEED - mVel) * (1 - Math.exp(-dt * 4.5));
+      mx += mVel * dt;
+      mx = ((mx % mUnit) + mUnit) % mUnit;
+      if(mx > 0) mx -= mUnit;
+      track.style.transform = "translate3d(" + mx.toFixed(2) + "px,0,0)";
+    }
+    mRaf = requestAnimationFrame(marqueeFrame);
+  }
+  function startMarquee(){
+    if(mRaf === null && !reduced && heroVisible && !document.hidden){
+      mLastTs = 0;
+      mRaf = requestAnimationFrame(marqueeFrame);
+    }
+  }
+  measureMarquee();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(measureMarquee);
+  window.addEventListener("resize", measureMarquee);
+  document.addEventListener("visibilitychange", startMarquee);
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(en){
+      heroVisible = en[0].isIntersecting;
+      startMarquee();
+    }).observe(document.querySelector(".hero"));
+  }
+  startMarquee();
   window.addEventListener("scroll", function(){
-    var y = window.scrollY;
-    if(Math.abs(y - lastScroll) > 4){ mdir = (y > lastScroll) ? -1 : 1; lastScroll = y; }
+    var y = Math.max(0, window.scrollY);
+    var dy = y - lastScroll;
+    lastScroll = y;
+    if(dy !== 0){
+      if((dy > 0) !== (scrollAcc > 0)) scrollAcc = 0;
+      scrollAcc += dy;
+      if(Math.abs(scrollAcc) >= 28){
+        mdir = scrollAcc > 0 ? -1 : 1;
+        scrollAcc = 0;
+      }
+    }
     burger.classList.toggle("show", y > window.innerHeight * 0.75 && !detailOpen);
     /* On narrow screens, hide the burger while scrolling so it cannot
        cover text; bring it back shortly after scrolling stops. */
@@ -1155,7 +1220,6 @@
       burger.classList.remove("scrolling");
     }
   }, {passive:true});
-  requestAnimationFrame(marqueeLoop);
 
   /* ---------- Magnetic buttons ---------- */
   if(finePointer && !reduced){
@@ -1489,7 +1553,16 @@
 
   /* ---------- Skill ticker: duplicate for a seamless loop ---------- */
   var ticker = document.getElementById("skillTicker");
-  if(ticker) ticker.innerHTML += ticker.innerHTML;
+  if(ticker){
+    ticker.innerHTML += ticker.innerHTML;
+    /* don't burn frames animating it while it's off-screen —
+       keeps scrolling elsewhere on the page smooth */
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(en){
+        ticker.style.animationPlayState = en[0].isIntersecting ? "" : "paused";
+      }).observe(ticker);
+    }
+  }
 
   /* ---------- Scroll progress + timeline line fill ---------- */
   var progressBar = document.querySelector("#progress i");
